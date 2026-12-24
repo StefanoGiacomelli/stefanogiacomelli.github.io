@@ -1,6 +1,6 @@
 # Stefano Giacomelli · Portfolio
 
-La versione corrente è in [site](site/), con i [testi modificabili](site/content/) separati dai dati del CV. I vecchi file HTML e data/ alla radice appartengono alla versione precedente e non vengono distribuiti. La configurazione è in [.github/workflows/portfolio.yml](.github/workflows/portfolio.yml).
+La versione corrente è in [site](site/), con i [testi modificabili](site/content/) separati dai dati del CV. I file pubblici alla radice sono una copia del primo rilascio. Il generatore pubblica su Pages senza riscrivere il ramo main. Modifica solo i file in site/. La configurazione è in [.github/workflows/portfolio.yml](.github/workflows/portfolio.yml).
 
 ## Aggiornamenti
 
@@ -33,4 +33,4 @@ python3 -m http.server 8000 --directory site/dist
 
 Per aggiornare le statistiche di riserva esegui python3 site/refresh.py prima della generazione. Se manca la connessione, rimane disponibile lo snapshot incluso.
 
-Il workflow pubblico usa CV_REPO_TOKEN con lettura sul solo Academic_CV. Quello privato usa WEBSITE_DEPLOY_TOKEN per inviare la notifica al repository del sito. Non inserire mai i valori nei file. Il deploy Pages deve usare GitHub Actions. Se la generazione fallisce GitHub mantiene la versione pubblicata in precedenza. Per annullare una modifica ripristina i file nel repository interessato in un nuovo commit, ricontrolla il PDF e verifica il deploy.
+Il workflow pubblico usa CV_REPO_TOKEN con lettura sul solo Academic_CV. Quello privato usa WEBSITE_DEPLOY_TOKEN per inviare la notifica al repository del sito. Non inserire mai i valori nei file. Per evitare la seconda pubblicazione automatica del ramo, seleziona GitHub Actions in Settings → Pages → Source. Se la notifica riceve un errore 403 controlla il permesso Contents (write) del token sul solo repository del sito. Finché la notifica non funziona, avvia manualmente il workflow del sito dopo aver aggiornato il CV. Se la generazione fallisce GitHub mantiene la versione pubblicata in precedenza. Per annullare una modifica ripristina i file nel repository interessato in un nuovo commit, ricontrolla il PDF e verifica il deploy.
