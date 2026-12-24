@@ -1,5 +1,7 @@
 # Stefano Giacomelli · Portfolio
 
+La versione corrente è in [site](site/), con i [testi modificabili](site/content/) separati dai dati del CV. I vecchi file HTML e data/ alla radice appartengono alla versione precedente e non vengono distribuiti. La configurazione è in [.github/workflows/portfolio.yml](.github/workflows/portfolio.yml).
+
 ## Aggiornamenti
 
 1. Lavora sul CV nel repository privato Academic_CV. Carica insieme sulla sua radice main.tex, publications.bib, Academic_CV.pdf e i due loghi cnr_ispc.png e disim_univaq.png. Puoi lasciare invariati i file già presenti che non hai modificato. Usa un solo commit su main per sorgenti e PDF approvato. Lo ZIP è solo per il trasferimento locale.

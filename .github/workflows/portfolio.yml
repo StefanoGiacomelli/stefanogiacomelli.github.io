@@ -1,7 +1,7 @@
 name: Build portfolio and publish Pages
 on:
   push:
-    branches: [main, portfolio-sync-preview]
+    branches: [main]
   workflow_dispatch:
   repository_dispatch:
     types: [cv-updated]
@@ -15,7 +15,7 @@ concurrency:
 
 jobs:
   build:
-    if: github.ref == 'refs/heads/main' || github.ref == 'refs/heads/portfolio-sync-preview'
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -25,7 +25,7 @@ jobs:
         with:
           repository: StefanoGiacomelli/Academic_CV
           token: ${{ secrets.CV_REPO_TOKEN }}
-          ref: ${{ github.ref == 'refs/heads/main' && 'main' || 'portfolio-cv-preview' }}
+          ref: main
           persist-credentials: false
           path: .cv-source
           fetch-depth: 0
