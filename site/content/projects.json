@@ -1,0 +1,125 @@
+{
+  "PlaceMUS XR – Digital Journey across Musical Places in Europe and Extended Realities": {
+    "affiliation": "CNR–ISPC · Horizon Europe",
+    "logos": [
+      [
+        "placemus.png",
+        "PlaceMUS XR"
+      ],
+      [
+        "cnr_ispc.png",
+        "CNR · ISPC"
+      ]
+    ],
+    "labels": {
+      "https://www.ispc.cnr.it/en/2025/10/30/placemus-xr/": "CNR–ISPC",
+      "https://cordis.europa.eu/project/id/101233325": "CORDIS"
+    }
+  },
+  "NAM2FAUST – Interpretable Modeling of Neural Guitar Amplifier Captures": {
+    "affiliation": "I3S · CNRS / Inria · Université Côte d’Azur",
+    "logos": [
+      [
+        "i3s.webp",
+        "I3S"
+      ],
+      [
+        "cnrs.webp",
+        "CNRS"
+      ],
+      [
+        "inria.webp",
+        "Inria"
+      ],
+      [
+        "uca.webp",
+        "Université Côte d’Azur"
+      ]
+    ],
+    "labels": {
+      "https://www.i3s.unice.fr/en/": "I3S"
+    }
+  },
+  "AT2SELD – From Audio Tagging to Sound Event Localization and Detection": {
+    "affiliation": "Audio Engineering Lab · ESAT–STADIUS · KU Leuven",
+    "logos": [
+      [
+        "stadius.png",
+        "KU Leuven · STADIUS"
+      ]
+    ],
+    "labels": {
+      "https://doi.org/10.48550/arXiv.2606.27751": "AT2SELD · arXiv"
+    },
+    "repo": [
+      "GitHub",
+      "https://github.com/StefanoGiacomelli/spatial_gpat"
+    ]
+  },
+  "Computational Methods for Auditory Scene Analysis and Synthesis": {
+    "affiliation": "DISIM · Università degli Studi dell’Aquila",
+    "logos": [
+      [
+        "disim_univaq.png",
+        "Università degli Studi dell’Aquila · DISIM"
+      ]
+    ],
+    "labels": {
+      "https://phdict.disim.univaq.it/students/": "PhD · ICT"
+    }
+  },
+  "Enacting Artistic Research (EAR) - WP3: Artificial and Collective Intelligence": {
+    "affiliation": "WP3 · MusEl · Conservatorio A. Casella",
+    "logos": [
+      [
+        "ear.jpg",
+        "Enacting Artistic Research"
+      ],
+      [
+        "consaq.svg",
+        "Musica elettronica · Conservatorio dell’Aquila"
+      ]
+    ],
+    "labels": {
+      "https://abaroma.it/enacting-artistic-research/": "EAR",
+      "https://musel.consaq.it/progetti/ear-enacting-artistic-research/": "MusEl"
+    }
+  },
+  "Musical Metaverse – An Inclusive XR Platform for Networked Musical Interactions": {
+    "affiliation": "PRIN 2022 · Conservatorio A. Casella",
+    "logos": [
+      [
+        "prin.png",
+        "MUR · PRIN 2022"
+      ],
+      [
+        "consaq.svg",
+        "Musica elettronica · Conservatorio dell’Aquila"
+      ]
+    ],
+    "labels": {
+      "https://musel.consaq.it/progetti/prin2022-musical-metaverse/": "Musical Metaverse"
+    }
+  },
+  "MOVIDA – Emergency Vehicle Siren Detection for Smart-City Systems": {
+    "affiliation": "DEWS · Università degli Studi dell’Aquila · TecnoJest",
+    "logos": [
+      [
+        "dews.svg",
+        "Università degli Studi dell’Aquila · DEWS"
+      ],
+      [
+        "inv.png",
+        "TecnoJest"
+      ]
+    ],
+    "labels": {
+      "https://dews.univaq.it": "DEWS",
+      "https://www.invidea.it/downloads-1": "TecnoJest"
+    },
+    "repo": [
+      "E2PANNs",
+      "https://github.com/StefanoGiacomelli/e2panns"
+    ]
+  }
+}

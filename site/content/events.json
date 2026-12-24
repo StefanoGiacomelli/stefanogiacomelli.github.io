@@ -1,0 +1,156 @@
+[
+  {
+    "event": "European Researchers’ Night – TESSELA (interactive installation)",
+    "date": "Sep 2025",
+    "title": "TESSELA",
+    "credit_it": "Sviluppo audio e collaborazione artistica e tecnologica nel gruppo di ricerca EAR.",
+    "type": "inst"
+  },
+  {
+    "event": "L’Organo nel Tempo – 59th Festival di Nuova Consonanza",
+    "date": "10 Dec 2022",
+    "title": "… dans l’Espace Orgue",
+    "credit_it": "Composizione su commissione, sviluppo del sistema di feedback digitale e analogico ed elettronica dal vivo.",
+    "type": "live"
+  },
+  {
+    "event": "ArteScienza 2022 – Ecoforme",
+    "date": "2022",
+    "title": "… dans l’Espace",
+    "credit_it": "Composizione, progettazione del feedback interattivo e realizzazione dell’installazione.",
+    "type": "inst"
+  },
+  {
+    "event": "ElettroAQustica Ensemble at MAXXI L’Aquila",
+    "date": "18 Nov 2022",
+    "title": "ElettroAQustica Ensemble",
+    "credit_it": "Regia del suono con D. Scorranese e partecipazione al concerto dell’ensemble.",
+    "type": "live"
+  },
+  {
+    "event": "XVI Premio Nazionale delle Arti – Electroacoustic Performance",
+    "date": "7 Oct 2022",
+    "title": "Music for Pure Waves, Bass Drums and Acoustic Pendulums",
+    "credit_it": "Realizzazione tecnica, esecuzione elettronica e regia del suono.",
+    "type": "live"
+  },
+  {
+    "event": "Musica in Mostra – Contrapposizioni e Convergenze",
+    "date": "22–24 Apr 2022",
+    "title": "Musica in Mostra",
+    "credit_it": "Coordinamento del programma con M. C. De Amicis e D. Scorranese e diffusione acusmatica.",
+    "type": "live"
+  },
+  {
+    "event": "VI Concerti di Studio di Primavera",
+    "date": "2022",
+    "title": "Pea Soup",
+    "credit_it": "Elettronica dal vivo e performance del sistema di feedback.",
+    "type": "live"
+  },
+  {
+    "event": "EMUFestSABINA 2022",
+    "date": "2022",
+    "title": "EMUFestSABINA",
+    "credit_it": "Elettronica dal vivo con G. Boccio, regia del suono e realizzazione del repertorio elettroacustico.",
+    "type": "live"
+  },
+  {
+    "event": "VII ElettroAQustica Concert Series",
+    "date": "2022",
+    "title": "Nightwatch",
+    "credit_it": "Regia del suono e diffusione multicanale.",
+    "type": "live"
+  },
+  {
+    "event": "I Suoni Narranti – Municipal Music Season of Bisenti",
+    "date": "2022",
+    "title": "MusiCola",
+    "credit_it": "Supporto tecnico e regia del suono.",
+    "type": "live"
+  },
+  {
+    "event": "Neuma Records – Archimedes",
+    "date": "Sep–Dec 2021",
+    "title": "Archimedes",
+    "credit_it": "Regia audiovisiva, montaggio, sincronizzazione e rendering binaurale per la presentazione video online.",
+    "type": "rec"
+  },
+  {
+    "event": "Banda Musicale dell’Aterno",
+    "date": "Sep–Dec 2021",
+    "title": "Banda Musicale dell’Aterno",
+    "credit_it": "Registrazione in presa diretta con tecnica Decca Tree e microfoni dedicati a strumenti e coro. Premissaggio.",
+    "type": "rec"
+  },
+  {
+    "event": "EMUFestSABINA 2021",
+    "date": "2021",
+    "title": "EMUFestSABINA",
+    "credit_it": "Elettronica dal vivo, regia del suono e presentazione di una composizione originale.",
+    "type": "live"
+  },
+  {
+    "event": "Festa della Musica – EMUFestSABINA",
+    "date": "28 Jun 2021",
+    "title": "Pea Soup",
+    "credit_it": "Regia audio e video ed esecuzione di un sistema di feedback elettroacustico legato al luogo.",
+    "type": "live"
+  },
+  {
+    "event": "ArteScienza 2021",
+    "date": "2021",
+    "title": "… dans l’Espace Acousmatique",
+    "credit_it": "Composizione elettroacustica e diffusione acusmatica.",
+    "type": "live"
+  },
+  {
+    "event": "EMUFestSABINA 2020",
+    "date": "2020",
+    "title": "… dans l’Espace",
+    "credit_it": "Composizione ed esecuzione basate sul feedback elettroacustico e sulla diffusione spaziale.",
+    "type": "live"
+  },
+  {
+    "event": "XXII Colloquio di Informatica Musicale (CIM)",
+    "date": "Nov 2018",
+    "title": "I_Side #2 (Flow of Sensations)",
+    "credit_it": "Composizione e presentazione acusmatica. Regia del suono di M. Di Berardino.",
+    "type": "live"
+  },
+  {
+    "event": "IV ElettroAQustica Concert Series",
+    "date": "2018",
+    "title": "Ricercare su un Respiro Sospeso",
+    "credit_it": "Realizzazione software, elaborazione in tempo reale e regia del suono.",
+    "type": "live"
+  },
+  {
+    "event": "Micro-Fonie – Le Forme del Suono",
+    "date": "2018",
+    "title": "Mikrophonie I",
+    "credit_it": "Implementazione digitale dei processi di controllo elettroacustico ed esecuzione al tam-tam.",
+    "type": "live"
+  },
+  {
+    "event": "III ElettroAQustica Concert Series",
+    "date": "2017",
+    "title": "Percorsi Armonici",
+    "credit_it": "Elettronica dal vivo e regia del suono.",
+    "type": "live"
+  },
+  {
+    "event": "I Cantieri dell’Immaginario – VI Edition",
+    "date": "2017",
+    "title": "Mikrophonie I",
+    "credit_it": "Realizzazione digitale e tam-tam nell’ensemble ElettroAQustica.",
+    "type": "live"
+  },
+  {
+    "event": "Scarlatti Lab Electronics",
+    "date": "2017",
+    "title": "Mikrophonie I",
+    "credit_it": "Realizzazione digitale e tam-tam nell’ensemble ElettroAQustica.",
+    "type": "live"
+  }
+]

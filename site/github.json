@@ -1,0 +1,73 @@
+{
+  "date": "2026-12-24T17:13:01+00:00",
+  "values": {
+    "audioset-tools": [
+      4,
+      1
+    ],
+    "e2panns": [
+      1,
+      0
+    ],
+    "epanns_inference": [
+      0,
+      0
+    ],
+    "gpat_framework": [
+      0,
+      0
+    ],
+    "panns_AT_inference": [
+      0,
+      0
+    ],
+    "PRA_RIR_Conv": [
+      0,
+      0
+    ],
+    "salt_exp": [
+      0,
+      0
+    ],
+    "spatial_gpat": [
+      2,
+      0
+    ],
+    "StefanoGiacomelli": [
+      0,
+      0
+    ],
+    "stefanogiacomelli.github.io": [
+      0,
+      0
+    ],
+    "StrumKANet": [
+      0,
+      0
+    ],
+    "torch-audio-embeddings": [
+      0,
+      1
+    ],
+    "torch-dae-web": [
+      0,
+      0
+    ],
+    "torch_amt": [
+      3,
+      2
+    ],
+    "torch_dae": [
+      0,
+      0
+    ],
+    "torch_vggish_yamnet": [
+      5,
+      1
+    ],
+    "Vowel_phonemes_Analysis_and_Classification_by_means_of_OCON_rectifiers_Deep_Learning_Architectures": [
+      0,
+      0
+    ]
+  }
+}

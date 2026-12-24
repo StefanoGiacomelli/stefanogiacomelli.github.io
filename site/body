@@ -1,0 +1,58 @@
+<body>
+<svg aria-hidden="true" focusable="false" width="0" height="0" style="position:absolute;width:0;height:0;pointer-events:none">
+<defs>
+<filter id="paper-out" color-interpolation-filters="sRGB">
+<feColorMatrix type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  -2 -2 -2 5.84 0"/>
+<feComposite in2="SourceGraphic" operator="in"/>
+</filter>
+<filter id="ink-out" color-interpolation-filters="sRGB">
+<feColorMatrix type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  -.30 -.60 -.10 1 0"/>
+</filter>
+<filter id="paper-light" color-interpolation-filters="sRGB">
+<feColorMatrix type="matrix" values=".65 0 0 0 .35  0 .67 0 0 .33  0 0 .65 0 .35 0 0 0 1 0"/>
+</filter>
+<filter id="paper-dark" color-interpolation-filters="sRGB">
+<feColorMatrix type="matrix" values=".68 -.36 -.36 0 .72  -.36 .68 -.36 0 .72  -.36 -.36 .68 0 .72  -2 -2 -2 5.84 0"/>
+<feComposite in2="SourceGraphic" operator="in"/>
+</filter>
+</defs>
+</svg>
+<canvas id="scene" aria-hidden="true"></canvas>
+<header><div class="bar">
+<a class="brand" href="#start" aria-label="Stefano Giacomelli"><span class="mark" aria-hidden="true"><i style="height:6px"></i><i style="height:14px"></i><i style="height:24px"></i><i style="height:16px"></i><i style="height:8px"></i><i style="height:19px"></i><i style="height:10px"></i></span>SG</a>
+<nav id="links"><a href="#research" data-it="Ricerca">Research</a><a href="#software">Software</a><a href="#music">Performance</a><a href="#profile" data-it="Profilo">Profile</a></nav>
+<div class="utility">
+<button id="theme"><svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.3"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M19 5l-1.5 1.5m-11 11L5 19"/></svg><svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 13A9 9 0 0 1 11 3a9 9 0 1 0 10 10Z"/></svg><span>Day</span></button>
+<button id="language" aria-label="Passa all’italiano">IT</button>
+<button id="motion" aria-label="Pause motion"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="pause" d="M8 5v14M16 5v14" stroke-width="2.7"/><path class="resume" d="M6 4v16l13-8Z"/></svg></button>
+<button id="mobile" aria-controls="links" aria-expanded="false" aria-label="Menu"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 8h18M3 16h18"/></svg></button>
+</div></div><div class="progress"></div></header>
+<main>
+<section id="start">
+<h1>Stefano <em>Giacomelli</em></h1>
+<div class="space" aria-hidden="true"></div>
+<div class="lead">
+<p class="pitch">%%PITCH%%</p>
+<a class="scroll" href="#research" aria-label="Scroll"><span data-it="Scorri">Scroll to explore</span><b><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v17m-7-7 7 7 7-7"/></svg></b></a></div>
+</section>
+<section class="chapter" id="software"><div class="copy">
+<p class="kicker">Software</p>
+<h2>Open Source<br><em>Tools &amp; Frameworks</em></h2>
+%%TOOLS%%
+<section class="chapter" id="music"><div class="copy">
+<p class="kicker">Performance</p>
+<h2><em>...dans l'Espace</em> <span data-it="ecosistema">ecosystem</span></h2>
+<p class="voice">%%MUSIC%%</p>
+<div class="links">
+<a class="row" href="https://www.youtube.com/watch?v=kKrkKkiLybc"><span data-it="Guarda la prima esecuzione">Watch the première</span><span class="fine">EMUFestSABINA · 2020</span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></svg></a>
+<a class="row" href="https://soundcloud.com/stefano-giacomelli-208530840"><span data-it="Ascolta su SoundCloud">Listen on SoundCloud</span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></svg></a>
+</div></div></section>
+<section class="chapter" id="profile"><div class="copy">
+<p class="kicker" data-it="Profilo">Profile</p>
+<h2>Stefano <em>Giacomelli</em></h2>
+<div class="voice" id="bio">%%BIO%%</div>
+</div>
+<footer><div class="footlinks">%%FOOT%%</div>
+<a class="top" href="#start"><span data-it="Inizio">Back to top</span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 21V4m-7 7 7-7 7 7"/></svg></a></footer>
+</section></main>
+<script>

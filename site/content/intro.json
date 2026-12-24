@@ -1,0 +1,19 @@
+{
+  "research": {
+    "en": "Machine Listening, DSP & Sound Engineering",
+    "it": "Machine Listening, DSP e Ingegneria del Suono"
+  },
+  "performance": {
+    "en": "Sound Design & Electroacoustic Music Performance & Installations",
+    "it": "Sound Design, Performance e Installazioni di Musica Elettroacustica"
+  },
+  "roles": "Research Fellow · CNR–ISPC  /  PhD candidate · UnivAQ",
+  "music": {
+    "en": "In ...dans l’Espace, sound travels from microphones through eight loudspeaker channels and back into the room. I play the feedback that each space produces. This practice has grown into live performances, interactive installations and a work for pipe organ and electronics.",
+    "it": "In ...dans l’Espace faccio circolare il suono fra microfoni, otto canali di diffusione e la sala stessa. Il feedback cambia con il luogo. Da questa pratica sono nati concerti, installazioni interattive e un lavoro per organo ed elettronica."
+  },
+  "software": {
+    "en": "I build open-source tools for studying sound. They cover the path from curating a dataset to modeling hearing and locating events in a recording.",
+    "it": "Sviluppo strumenti open source per studiare il suono. Li uso per costruire dataset, modellare l’udito e localizzare eventi sonori in una registrazione."
+  }
+}

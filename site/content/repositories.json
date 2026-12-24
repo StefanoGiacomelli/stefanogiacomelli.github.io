@@ -1,0 +1,65 @@
+[
+  {
+    "slug": "torch_amt",
+    "title": "Torch-AMT",
+    "en": "Differentiable models of human hearing for training and evaluating audio systems in PyTorch.",
+    "it": "Modelli differenziabili dell’udito per addestrare e valutare sistemi audio in PyTorch.",
+    "paper": "giacomelli2026torchamtpaper",
+    "label": "Docs",
+    "url": "https://torch-amt.readthedocs.io/"
+  },
+  {
+    "slug": "torch_dae",
+    "title": "Torch-DAE",
+    "en": "Load and compare deep audio embedding models through a common Python interface.",
+    "it": "Carica e confronta modelli di embedding audio attraverso un’interfaccia Python comune.",
+    "paper": "",
+    "label": "Docs",
+    "url": "https://torch-dae.readthedocs.io/en/stable/"
+  },
+  {
+    "slug": "audioset-tools",
+    "title": "AudioSet-Tools",
+    "en": "Filter and rebalance AudioSet, AudioSet Strong and VGGSound metadata using a shared sound taxonomy.",
+    "it": "Filtra e ribilancia i metadati di AudioSet, AudioSet Strong e VGGSound con una tassonomia condivisa.",
+    "paper": "audioset_tools",
+    "label": "",
+    "url": ""
+  },
+  {
+    "slug": "gpat_framework",
+    "title": "gpat_framework",
+    "en": "Compare 18 pretrained audio taggers in PyTorch. Profile their computational cost and run inference on live audio.",
+    "it": "Confronta 18 modelli preaddestrati di audio tagging in PyTorch, misura il costo computazionale ed esegui inferenza su audio dal vivo.",
+    "paper": "e2panns",
+    "label": "",
+    "url": ""
+  },
+  {
+    "slug": "spatial_gpat",
+    "title": "AT2SELD",
+    "en": "A spatial extension to audio tagging that detects simultaneous sounds and estimates their direction.",
+    "it": "Estensione spaziale dell’audio tagging per riconoscere suoni simultanei e stimarne la direzione.",
+    "paper": "giacomelli2026at2seld",
+    "label": "arXiv",
+    "url": "https://arxiv.org/abs/2606.27751"
+  },
+  {
+    "slug": "e2panns",
+    "title": "E2PANNs",
+    "en": "Real-time siren detection for emergency vehicles, from audio tagging to embedded inference.",
+    "it": "Rilevamento delle sirene dei mezzi di soccorso in tempo reale, dall’audio tagging ai sistemi embedded.",
+    "paper": "e2panns",
+    "label": "Dataset",
+    "url": "https://doi.org/10.5281/zenodo.18668076"
+  },
+  {
+    "slug": "StrumKANet",
+    "title": "StrumKANet",
+    "en": "Neural architecture search for recognizing guitar strumming patterns in pop and rock recordings.",
+    "it": "Ricerca di architetture neurali per riconoscere gli schemi ritmici della chitarra in registrazioni pop e rock.",
+    "paper": "kan_rhythm",
+    "label": "Dataset",
+    "url": "https://doi.org/10.5281/zenodo.15862786"
+  }
+]

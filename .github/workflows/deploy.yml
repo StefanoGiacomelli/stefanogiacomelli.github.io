@@ -1,57 +1,60 @@
-name: Deploy to GitHub Pages
-
+name: Build portfolio and publish Pages
 on:
   push:
-    branches: ["main"]
+    branches: [main, portfolio-sync-preview]
   workflow_dispatch:
   repository_dispatch:
     types: [cv-updated]
-  schedule:
-    - cron: "0 0 * * *"   # ogni notte a mezzanotte UTC
 
 permissions:
-  contents: write
-  pages: write
-  id-token: write
+  contents: read
 
 concurrency:
-  group: "pages"
+  group: portfolio-${{ github.ref }}
   cancel-in-progress: false
 
 jobs:
+  build:
+    if: github.ref == 'refs/heads/main' || github.ref == 'refs/heads/portfolio-sync-preview'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: StefanoGiacomelli/Academic_CV
+          token: ${{ secrets.CV_REPO_TOKEN }}
+          ref: ${{ github.ref == 'refs/heads/main' && 'main' || 'portfolio-cv-preview' }}
+          persist-credentials: false
+          path: .cv-source
+          fetch-depth: 0
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /main.tex
+            /publications.bib
+            /cnr_ispc.png
+            /disim_univaq.png
+            /Academic_CV.pdf
+      - name: Render and validate public files
+        run: |
+          python3 site/refresh.py || echo "::warning::Using bundled GitHub statistics."
+          python3 site/build.py .cv-source
+      - uses: actions/upload-pages-artifact@v4
+        if: github.ref == 'refs/heads/main'
+        with:
+          path: site/dist
+
   deploy:
+    needs: build
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
-    runs-on: ubuntu-latest
     steps:
-      - name: Checkout website repo
-        uses: actions/checkout@v4
-
-      - name: Fetch files from Academic_CV
-        env:
-          CV_TOKEN: ${{ secrets.CV_REPO_TOKEN }}
-        run: |
-          git clone --depth=1 https://StefanoGiacomelli:${CV_TOKEN}@github.com/StefanoGiacomelli/Academic_CV.git /tmp/Academic_CV
-          cp /tmp/Academic_CV/publications.bib data/publications.bib
-          cp /tmp/Academic_CV/Academic_CV.pdf data/Academic_CV.pdf
-          cp /tmp/Academic_CV/artworks.tex data/artworks.tex
-
-      - name: Commit updated CV files
-        run: |
-          git config user.name "GitHub Actions Bot"
-          git config user.email "actions@github.com"
-          git add data/publications.bib data/Academic_CV.pdf data/artworks.tex
-          git diff --staged --quiet || (git commit -m "chore: update CV files from Academic_CV [skip ci]" && git push)
-
-      - name: Setup Pages
-        uses: actions/configure-pages@v5
-
-      - name: Upload artifact
-        uses: actions/upload-pages-artifact@v3
-        with:
-          path: '.'
-
-      - name: Deploy to GitHub Pages
-        id: deployment
+      - id: deployment
         uses: actions/deploy-pages@v4
