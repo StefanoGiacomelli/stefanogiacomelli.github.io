@@ -1,5 +1,10 @@
-.cv-source/
-Academic_CV/
-Academic_CV.zip
 .env
 .DS_Store
+*.zip
+__pycache__/
+data/*
+!data/main.tex
+!data/publications.bib
+!data/Academic_CV.pdf
+!data/cnr_ispc.png
+!data/disim_univaq.png

@@ -1,0 +1,1354 @@
+% ============================================================================
+% ACADEMIC CV -- PREAMBLE AND HEADER
+% ============================================================================
+\documentclass[a4paper,11pt]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[english]{babel}
+\usepackage{xcolor}
+\usepackage{graphicx}
+\usepackage{geometry}
+\usepackage{fontawesome5}
+\usepackage{datetime}
+
+% --------------------------------------------------------------------------
+% Hyperlink appearance
+% --------------------------------------------------------------------------
+\definecolor{cvlinkblue}{HTML}{0645AD}
+
+\usepackage[
+    colorlinks=true,
+    urlcolor=cvlinkblue,
+    linkcolor=cvlinkblue,
+    citecolor=cvlinkblue
+]{hyperref}
+
+\usepackage[normalem]{ulem}
+
+\usepackage{titlesec}
+\usepackage{paracol}
+\usepackage{needspace}
+\usepackage{enumitem}
+\usepackage{csquotes}
+
+\usepackage[
+    backend=biber,
+    sorting=ydnt,
+    defernumbers=true,
+    maxbibnames=99,
+    giveninits=true,
+    isbn=false
+]{biblatex}
+\addbibresource{publications.bib}
+
+% Retain the margins of the original CV.
+\geometry{left=1.2cm, top=1.4cm, right=1.2cm, bottom=1.4cm}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+
+% Current date, updated automatically at each compilation.
+\newdateformat{cvdate}{\THEDAY\ \monthname[\THEMONTH]\ \THEYEAR}
+
+% ---------------------------------------------------------------------------
+% Identity and contact details
+% ---------------------------------------------------------------------------
+\newcommand{\cvname}{Stefano Giacomelli}
+\newcommand{\cvbirthdate}{03 November 1992}
+\newcommand{\cvbirthplace}{Rieti, Italy}
+\newcommand{\cvphone}{}
+\newcommand{\cvemailprivate}{stefano.giacomelli1992@gmail.com}
+\newcommand{\cvemailunivaq}{stefano.giacomelli@graduate.univaq.it}
+\newcommand{\cvemailcnr}{}
+\newcommand{\cvorcid}{0009-0009-0438-1748}
+\newcommand{\cvscholar}{https://scholar.google.com/citations?user=l-n0hl4AAAAJ}
+\newcommand{\cvwebsite}{https://stefanogiacomelli.github.io/}
+\newcommand{\cvgithub}{https://github.com/StefanoGiacomelli}
+
+% Each contact is an independent paragraph: commenting out a complete line
+% does not leave an empty table row or change the alignment of other entries.
+\newcommand{\cvcontact}[2]{%
+  {\footnotesize #1\hspace{0.65em}#2}\par\vspace{0.65mm}%
+}
+
+
+% ============================================================================
+% SECTION HEADINGS AND EDUCATION ENTRIES
+% ============================================================================
+
+% Section titles: original CV styling, with a horizontal rule.
+\titleformat{\section}
+  {\large\bfseries\raggedright}
+  {}
+  {0em}
+  {}
+  [\color{black}\titlerule]
+
+\titlespacing*{\section}{0pt}{2mm}{2.5mm}
+
+% Education entry: left content and right date/qualification.
+\newcommand{\cvEducationEntry}[3]{%
+  \par\noindent
+  \begin{minipage}[t]{0.80\linewidth}%
+    \vspace{0pt}\raggedright #1%
+  \end{minipage}%
+  \hfill%
+  \begin{minipage}[t]{0.18\linewidth}%
+    \vspace{0pt}\raggedleft
+    {\footnotesize\itshape #2\par}%
+    \vspace{0.8mm}%
+    #3%
+  \end{minipage}%
+  \par\vspace{2.7mm}%
+}
+
+% Consistent typography for education details.
+\newcommand{\cvEduTitle}[1]{%
+  {\normalsize\bfseries #1}\par\vspace{0.8mm}%
+}
+
+\newcommand{\cvEduInstitution}[1]{%
+  {\footnotesize\itshape #1}\par%
+}
+
+\newcommand{\cvEduDetail}[2]{%
+  {\footnotesize\textbf{#1:} #2}\par%
+}
+
+% ============================================================================
+% RESEARCH ACTIVITIES -- BREAKABLE TWO-COLUMN LAYOUT
+% ============================================================================
+
+% Preserve the original relative column widths and spacing.
+\setlength{\columnsep}{0.02\textwidth}
+\setcolumnwidth{0.735\textwidth,0.245\textwidth}
+
+\newcommand{\cvResearchEntry}[4]{%
+  \par
+  % Keep the title and the first few lines together,
+  % but allow the remaining content to span multiple pages.
+  \Needspace{4\baselineskip}%
+  \noindent
+  \begin{paracol}{2}%
+    % LEFT COLUMN: research activity and scientific content
+    \raggedright
+    {\normalsize\bfseries #1\par}%
+    \vspace{0.7mm}%
+    #4%
+
+    % RIGHT COLUMN: period and institutional affiliation
+    \switchcolumn
+    \raggedleft
+    {\footnotesize\itshape #2\par}%
+    \vspace{1.0mm}%
+    {\footnotesize #3\par}%
+  \end{paracol}%
+  \par\vspace{3.0mm}%
+}
+
+% Uniform labeled fields in the left column.
+\newcommand{\cvResearchField}[2]{%
+  {\footnotesize\textbf{#1:} #2\par}%
+  \vspace{0.35mm}%
+}
+
+% ============================================================================
+% TEACHING ACTIVITIES -- FORMATTING
+% ============================================================================
+
+\newcommand{\cvTeachingCategory}[1]{%
+  \par\Needspace{5\baselineskip}%
+  \vspace{0.5mm}%
+  {\small\bfseries #1\par}%
+  \vspace{1.3mm}%
+}
+
+\newcommand{\cvTeachingEntry}[4]{%
+  \cvResearchEntry{#1}{#2}{#3}{#4}%
+}
+
+\newcommand{\cvTeachingField}[2]{%
+  \cvResearchField{#1}{#2}%
+}
+
+
+% ============================================================================
+% SOCIETY MEMBERSHIP AND ACADEMIC SERVICE -- FORMATTING
+% ============================================================================
+
+\newcommand{\cvSocietyCategory}[1]{%
+  \par\Needspace{4\baselineskip}%
+  \vspace{0.6mm}%
+  {\small\bfseries #1\par}%
+  \vspace{1.2mm}%
+}
+
+\newcommand{\cvSocietyRole}[3]{%
+  \par\Needspace{2\baselineskip}%
+  \begin{paracol}{2}%
+    \raggedright
+    {\footnotesize\textbf{#1:} #2\par}%
+    \switchcolumn
+    \raggedleft
+    {\footnotesize\itshape #3\par}%
+  \end{paracol}%
+  \par\vspace{0.65mm}%
+}
+
+
+% ==========================================================================
+% ACHIEVEMENTS AND PUBLICATIONS -- FORMATTING
+% ==========================================================================
+
+\newcommand{\cvAwardEntry}[5]{%
+  \cvResearchEntry{#1}{#2}{}{%
+    \cvResearchField{Work}{\emph{#3}}%
+    \cvResearchField{Contribution}{#4}%
+    \cvResearchField{Reference}{#5}%
+  }%
+}
+
+\newcommand{\cvPublicationCategory}[1]{%
+  \par\Needspace{5\baselineskip}%
+  \vspace{0.7mm}%
+  {\small\bfseries #1\par}%
+  \vspace{1.3mm}%
+}
+
+% Compact bibliography typography.
+\renewcommand*{\bibfont}{\footnotesize}
+\setlength{\bibitemsep}{2pt}
+\setlength{\bibparsep}{0pt}
+
+% ==========================================================================
+% PUBLICATION CATEGORIES
+% ==========================================================================
+
+\DeclareBibliographyCategory{pubjournals}
+\DeclareBibliographyCategory{pubconferences}
+\DeclareBibliographyCategory{pubother}
+\DeclareBibliographyCategory{pubdemos}
+
+% --------------------------------------------------------------------------
+% JOURNALS
+% --------------------------------------------------------------------------
+\addtocategory{pubjournals}{audioset_tools,e2panns}
+
+% --------------------------------------------------------------------------
+% CONFERENCE PROCEEDINGS
+% --------------------------------------------------------------------------
+\addtocategory{pubconferences}{%
+  time_varying_rir,ocon_iscc,ocon_is2,remote_audio_production,
+  audio_embeddings,kan_rhythm,musical_metaverse,3d_audio_workflows,
+  e2panns_is2,dawbi,giacomelli2026torchamtpaper,kinescaper_dass,
+  rinaldi2026ambisonics_content_awareness,
+  giordano2026label_authority_ser,pennese2026strummin_gym_iomust}
+
+% --------------------------------------------------------------------------
+% DATASETS, PREPRINTS, POSTERS AND OTHERS
+% --------------------------------------------------------------------------
+\addtocategory{pubother}{%
+  audioset_ev_dataset,audioset_ev_v2_dataset,giordano2026kinescaper_ev,
+  kobiaudio_poster,e2panns_preprint,strummin_dataset,
+  giacomelli2026at2seld,giacomelli2026audioset_tools_eusipco_poster}
+
+% --------------------------------------------------------------------------
+% DEMONSTRATIONS
+% --------------------------------------------------------------------------
+\addtocategory{pubdemos}{%
+  giordano2025ev_siren_demo,galbiati2025immersive_audio_demo,
+  galbiati2026soundscape_recording_demo,pennese2026strummin_gym_demo}
+
+% ==========================================================================
+% INDEPENDENT BIBLIOGRAPHY NUMBERING
+% ==========================================================================
+% J1, J2, ... : Journals
+% C1, C2, ... : Conference proceedings
+% O1, O2, ... : Other research outputs
+% D1, D2, ... : Demonstrations
+
+\defbibenvironment{cvjournals}
+  {\begin{enumerate}[
+    leftmargin=2.8em,
+    label={[J\arabic*]},
+    itemsep=2pt,
+    parsep=0pt,
+    topsep=0pt]}
+  {\end{enumerate}}
+  {\item}
+
+\defbibenvironment{cvconferences}
+  {\begin{enumerate}[
+    leftmargin=2.8em,
+    label={[C\arabic*]},
+    itemsep=2pt,
+    parsep=0pt,
+    topsep=0pt]}
+  {\end{enumerate}}
+  {\item}
+
+\defbibenvironment{cvother}
+  {\begin{enumerate}[
+    leftmargin=2.8em,
+    label={[O\arabic*]},
+    itemsep=2pt,
+    parsep=0pt,
+    topsep=0pt]}
+  {\end{enumerate}}
+  {\item}
+
+\defbibenvironment{cvdemos}
+  {\begin{enumerate}[
+    leftmargin=2.8em,
+    label={[D\arabic*]},
+    itemsep=2pt,
+    parsep=0pt,
+    topsep=0pt]}
+  {\end{enumerate}}
+  {\item}
+
+% ============================================================================
+% ARTISTIC PRODUCTIONS & CONCERTS -- FORMATTING
+% ============================================================================
+
+% Reuses the page-breakable two-column layout of Research Activities.
+\newcommand{\cvArtisticEntry}[4]{%
+  \cvResearchEntry{#1}{#2}{#3}{#4}%
+}
+
+\newcommand{\cvArtisticField}[2]{%
+  \cvResearchField{#1}{#2}%
+}
+
+\newcommand{\cvArtisticCategory}[1]{%
+  \par\Needspace{4\baselineskip}%
+  \vspace{0.6mm}%
+  {\small\bfseries #1\par}%
+  \vspace{1mm}%
+}
+
+% ============================================================================
+% SKILLS & BACKGROUND -- FORMATTING
+% ============================================================================
+
+\newcommand{\cvSkillField}[2]{%
+  \par\noindent
+  {\footnotesize\textbf{#1:} #2\par}%
+  \vspace{0.60mm}%
+}
+
+\newcommand{\cvSkillsSubheading}[1]{%
+  \par\Needspace{4\baselineskip}%
+  \vspace{0.8mm}%
+  {\small\bfseries #1\par}%
+  \vspace{1.2mm}%
+}
+
+% ============================================================================
+% AUTOMATICALLY STYLED HYPERLINKS
+% ============================================================================
+
+% Preserve the original hyperref command.
+\let\cvOriginalHref\href
+
+% Automatically underline the visible text of each hyperlink.
+\renewcommand{\href}[2]{%
+    \cvOriginalHref{#1}{\uline{#2}}%
+}
+
+% Bibliography URLs are displayed through compact, underlined labels.
+% This avoids line-overflow problems with long URLs.
+\DeclareFieldFormat{url}{%
+    \cvOriginalHref{#1}{\uline{Online resource}}%
+}
+
+\hypersetup{%
+  pdftitle={Curriculum Vitae -- Stefano Giacomelli},
+  pdfauthor={Stefano Giacomelli}
+}
+
+\begin{document}
+
+% ============================================================================
+% HEADER -- Institutional logos, affiliation, contact information
+% ============================================================================
+\noindent
+\includegraphics[height=22mm,keepaspectratio]{disim_univaq.png}%
+\hspace{9mm}%
+\includegraphics[height=27mm,keepaspectratio]{cnr_ispc.png}%
+\par\vspace{4mm}
+
+\noindent
+\begin{minipage}[t]{0.55\textwidth}
+  \vspace{0pt}% Align both columns at the same vertical starting point.
+  {\Large\bfseries \cvname}\par\vspace{0.8mm}
+
+    {\footnotesize
+      \cvbirthdate, \cvbirthplace
+    }\par\vspace{2mm}
+
+  {\footnotesize
+   Department of Information Engineering,\newline
+   Computer Science and Mathematics (DISIM)\par\vspace{0.5mm}
+   University of L'Aquila (UnivAQ), L'Aquila - Italy\par\vspace{2mm}
+   Institute of Heritage Science (ISPC)\par\vspace{0.5mm}
+   National Research Council of Italy (CNR), Montelibretti (Roma) - Italy\par
+  }
+
+  \vspace{2.2mm}
+  {\footnotesize\color{gray}\itshape
+    Latest update: \cvdate\today\par
+  }
+\end{minipage}%
+\hfill
+\begin{minipage}[t]{0.43\textwidth}
+  \vspace{0pt}
+  \raggedleft
+  % Comment/uncomment the whole line to hide/show the phone.
+  %\cvcontact{\faPhone}{\href{tel:+393478463887}{\cvphone}}
+
+  \cvcontact{\faEnvelope}{\href{mailto:\cvemailprivate}{\cvemailprivate}}
+  \cvcontact{\faEnvelope}{\href{mailto:\cvemailunivaq}{\cvemailunivaq}}
+  % Enable when the institutional CNR email address becomes active:
+  %\cvcontact{\faEnvelope}{\href{mailto:\cvemailcnr}{\cvemailcnr}}
+
+  \vspace{0.7mm}
+  \cvcontact{\faOrcid}{\href{https://orcid.org/\cvorcid}{ORCID: \cvorcid}}
+  \cvcontact{\faGoogle}{\href{\cvscholar}{Google Scholar: Stefano Giacomelli}}
+  \cvcontact{\faGlobe}{\href{\cvwebsite}{Website: stefanogiacomelli.github.io}}
+  \cvcontact{\faGithub}{\href{\cvgithub}{GitHub: github.com/StefanoGiacomelli}}
+\end{minipage}
+
+\par\vspace{3mm}
+
+
+% ============================================================================
+% EDUCATION
+% ============================================================================
+\section{EDUCATION}
+
+% ---------------------------------------------------------------------------
+% European Ph.D. -- University of L'Aquila
+% ---------------------------------------------------------------------------
+\cvEducationEntry
+  {%
+    \cvEduTitle{European Ph.D. in Information and Communication Technologies (ICT), XXXIX cycle}
+
+    \cvEduInstitution{Department of Information Engineering, Computer Science and Mathematics (DISIM)}
+    \cvEduInstitution{University of L'Aquila (UnivAQ), Italy}
+
+    \vspace{0.7mm}
+
+    \cvEduDetail{Funding}{Ministerial Decree No. 118/2023, Mission 4, Component 1, Investment 4.1 (``PNRR Research''); CUP E11I2300010000}
+
+    \cvEduDetail{Curriculum}{System Engineering, Telecommunications and HW/SW platforms (R.G.: 1.2)}
+
+    \cvEduDetail{Research Track}{Computational Methods for Auditory Scene Analysis and Synthesis supporting Immersive and Connected eXtended Reality Services}
+
+    \cvEduDetail{Tutor}{Prof. Ch. Fabio Graziosi \qquad \textbf{Coordinator:} Prof. Davide Di Ruscio}
+
+    
+    \cvEduDetail{Coursework}{Statistical Signal Processing \& Multimedia, Digital Signal Processing with Programmable Hardware Design, Ecological Statistics}
+    
+    \cvEduDetail{Advanced Training}{Neural Networks \& Deep Learning (Scuola Superiore Sant'Anna, Pisa); Mathematics for Signal Processing (DISIM, UnivAQ - MaSAG 2025 Summer School); Development of Complex Software Systems by Reusing Third-Party Open-Source Components, Graph Machine Learning (DISIM, UnivAQ)}
+  }
+  {2023--2026}
+  {%
+    % {\footnotesize\itshape cum laude\par}
+  }
+
+\vspace{2mm}
+
+% ---------------------------------------------------------------------------
+% M.A. -- Conservatory of Music "A. Casella"
+% ---------------------------------------------------------------------------
+\cvEducationEntry
+  {%
+    \cvEduTitle{M.A. in Sound Technology (DCSL34)}
+
+    \cvEduInstitution{Department of Electronic Music (MuEL)}
+    \cvEduInstitution{Conservatory of Music ``A. Casella'' of L'Aquila, Italy}
+
+    \vspace{0.7mm}
+
+    \cvEduDetail{Thesis}{\emph{Vowel phonemes Analysis \& Classification by means of OCON rectifiers Deep Learning architectures}}
+
+    \cvEduDetail{Supervisor}{Prof. Marco Giordano}
+
+    
+    \cvEduDetail{Coursework}{Advanced Music Computing; Architectural Acoustics; Spatial Sound; Sound Art \& Installation; Advanced Live Performance; Contemporary Music Semiography; Algorithmic Composition; Electroacoustic Music History; Audio Restoration}
+  }
+  {2020--2023}
+  {%
+    {\footnotesize 110/110\par}
+    {\footnotesize\itshape cum laude w. honours\par}
+  }
+
+\vspace{2mm}
+
+% ---------------------------------------------------------------------------
+% B.A. -- Conservatory of Music "A. Casella"
+% ---------------------------------------------------------------------------
+\cvEducationEntry
+  {%
+    \cvEduTitle{B.A. in Electroacoustic Music Composition (DCPL34)}
+
+    \cvEduInstitution{Department of Music \& New Technologies (MNT)}
+    \cvEduInstitution{Conservatory of Music ``A. Casella'' of L'Aquila, Italy}
+
+    \vspace{0.7mm}
+
+    \cvEduDetail{Thesis}{\emph{\ldots dans l'Espace} (for live electronics \& octophonic feedback systems)}
+
+    \cvEduDetail{Supervisor}{M\textdegree{} Agostino Di Scipio}
+
+    
+    \cvEduDetail{Coursework}{Acoustics; Psychoacoustics; Perception Theories; Electroacoustics; Electroacoustic Music Composition \& Analysis; Contemporary Music Analysis; Music Theory; Harmony; Composition; Orchestra \& Ensemble Arrangement; Western Music History; Electroacoustic Music History; Multimedia; Live Performance; Music Computing}
+  }
+  {2015--2020}
+  {%
+    {\footnotesize 110/110\par}
+    {\footnotesize\itshape cum laude\par}
+  }
+
+% ============================================================================
+% PROFESSIONAL - RESEARCH ACTIVITIES
+% ============================================================================
+\section{PROFESSIONAL \& RESEARCH ACTIVITY}
+
+% ---------------------------------------------------------------------------
+% PlaceMUS XR
+% ---------------------------------------------------------------------------
+\cvResearchEntry
+  {PlaceMUS XR -- Digital Journey across Musical Places in Europe and Extended Realities}
+  {Nov 2026 (ongoing)}
+  {Institute of Heritage Science (ISPC)\\
+   National Research Council (CNR)\\Italy}
+  {%
+    \cvResearchField{Role}{Research Fellow}
+
+    \cvResearchField{Brief description}{Research on sonic heritage and historically informed soundscapes for selected European musical itineraries. The work combines archival, iconographic, musical, and acoustic evidence analysis to characterize and reconstruct past listening environments through eXtended Reality and immersive museum installations, connecting the sounds of places with their historical contexts. Contributions include spatial-acoustic models for XR environments, multisensory/perceptual narratives, and the design of sound experiences for cultural-heritage settings.}
+
+    \cvResearchField{Funding}{European Union, Horizon Europe, PlaceMUS XR (Grant Agreement No.~101233325; CUP B73C25000780006)}
+
+    \cvResearchField{Coordinators}{Dr.~Eva Pietroni}
+
+    \cvResearchField{Reference}{%
+      \href{https://www.ispc.cnr.it/en/2025/10/30/placemus-xr/}{CNR--ISPC PlaceMUS XR official page};
+      \href{https://cordis.europa.eu/project/id/101233325}{European Commission CORDIS record}
+    }
+  }
+
+\vspace{2mm}
+
+% ---------------------------------------------------------------------------
+% I3S -- NAM2FAUST
+% ---------------------------------------------------------------------------
+\cvResearchEntry
+  {NAM2FAUST -- Interpretable Modeling of Neural Guitar Amplifier Captures}
+  {Jul 2026--Oct 2026}
+  {CNRS/Inria Laboratory of Computer Science, Signals and Systems of Sophia Antipolis (I3S)\\
+   Universit\'e C\^ote d'Azur (UCA)\\France}
+  {%
+    \cvResearchField{Role}{Invited Visiting Ph.D. Researcher}
+
+    \cvResearchField{Brief description}{Research on nonlinear audio system identification and reverse engineering of neural guitar-amplifier models (NAM) into lightweight, interpretable, and controllable parametric DSP structures. Developed a fitting pipeline using diagnostic audio signals, a Deep Neural Network (DNN) parameter initializer, a differentiable FAUST-forward surrogate with psychoacoustic features retrieval, and Covariance Matrix Adapatation - Evolutionary Strategy (CMA-ES) optimization; also analyzed DSP parameter redundancy, numerical robustness, and identifiability. On 30 held-out synthetic FAUST configurations, the DNN estimator achieved 86.7\% stage-count accuracy and reduced parameter regression error (MAE) by 25.8\% relative to the baseline. The complete hybrid pipeline achieved a multi-resolution STFT distance of 0.083, compared with 0.167 for acoustic-neighbor retrieval and 0.271 for the default configuration, with consistent improvements across complementary acoustic metrics. On 21 NAM captures, the pipeline achieved a spectral distance of 0.596 (versus 0.606 for retrieval and 0.695 for the default), with 24.6\% lower octave-band error and 15.3\% lower ERB-band error than retrieval. These encouraging spectral results motivate further refinement, broader validation on contemporary NAM architectures, and controlled psychoacoustic evaluations with expert listeners to assess perceived fidelity.
+}
+
+    \cvResearchField{Funding}{PNRR research mobility, Ministerial Decree No.~118/2023, Mission 4, Component 1, Investment 4.1; CUP E11I2300010000}
+
+    \cvResearchField{Coordinators}{Prof.~Michel Buffa, Dr.~Claudia Rinaldi}
+
+    \cvResearchField{Reference}{%
+      \href{https://univaq-my.sharepoint.com/:b:/g/personal/stefano_giacomelli_graduate_univaq_it/IQDU_KOnDLupQop3_UT_p2uqAUyNGRGgbK5b2KKubVSfwVA?e=WoZuMB}{Technical report};
+      \href{https://www.i3s.unice.fr/en/}{I3S laboratory}
+    }
+  }
+
+\vspace{2mm}
+
+% ---------------------------------------------------------------------------
+% KU Leuven -- AT2SELD
+% ---------------------------------------------------------------------------
+\cvResearchEntry
+  {AT2SELD -- From Audio Tagging to Sound Event Localization and Detection}
+  {Mar 2026--May 2026}
+  {Audio Engineering Lab\\
+   Department of Electrical Engineering (ESAT)-- Stadius Center for Dynamical Systems, Signal Processing, and Data Analytics (STADIUS)\\
+   KU Leuven\\Belgium}
+  {%
+    \cvResearchField{Role}{Invited Visiting Ph.D. Researcher}
+
+    \cvResearchField{Brief description}{Investigated the adaptation of pretrained General-Purpose Audio Tagging (GP-AT) models to spatially grounded Sound Event Localization and Detection (SELD), extending semantic recognition toward joint identification, temporal activity estimation, and localization of multiple acoustic sources. Developed the AT2SELD framework, combining a pretrained E-PANNs semantic backbone with First-Order Ambisonics (FOA) spatial processing, track-wise Sound Event Detection (SED), Cartesian Direction-of-Arrival (DOA) regression, permutation-aware supervision, and semantic--spatial feature interaction. An informed multi-stage Neural Architecture Search (NAS) identified explicit magnitude, phase, and intensity-vector descriptors as the most effective spatial interface, alongside residual spatial encoding and late-stage cross-stitch integration. Activity-conditioned DOA supervision substantially improved localization learning, increasing the proportion of correctly localized active sources within $20^\circ$ from 18.9\% to 33.7\% in the corresponding diagnostic comparison. Evaluation across four spatial-audio datasets demonstrated particularly strong results on controlled real-world scenes (F1 = 0.91, F1$_{20^\circ}$ = 0.86, LE = $6.55^\circ$), using a task-specific branch of approximately 3.51M parameters. Cross-dataset analyses further demonstrated promising semantic-to-spatial transfer, motivating subsequent refinements in localization supervision, spatial generalization, and uncertainty-aware track smoothing.}
+
+    \cvResearchField{Funding}{PNRR research mobility, Ministerial Decree No.~118/2023, Mission 4, Component 1, Investment 4.1; CUP E11I2300010000}
+
+    \cvResearchField{Coordinators}{Prof.~Toon van Waterschoot, Dr.~Claudia Rinaldi}
+
+    \cvResearchField{Reference}{%
+      \href{https://doi.org/10.48550/arXiv.2606.27751}{Technical report};
+      \href{https://www.esat.kuleuven.be/stadius/}{ESAT--STADIUS};
+      \href{https://tvanwate.github.io/}{Audio Engineering Lab}
+    }
+  }
+
+\vspace{2mm}
+
+% ---------------------------------------------------------------------------
+% Ph.D. research -- University of L'Aquila
+% ---------------------------------------------------------------------------
+\cvResearchEntry
+  {Computational Methods for Auditory Scene Analysis and Synthesis}
+  {Nov 2023--Oct 2026}
+  {Department of Information Engineering, Computer Science and Mathematics (DISIM)\\
+   University of L'Aquila (UnivAQ)\\Italy}
+  {%
+    \cvResearchField{Role}{Ph.D. Candidate Researcher}
+
+    \cvResearchField{Brief description}{Conducted interdisciplinary research on Computational Auditory Scene Analysis (CASA), investigating how complex acoustic environments can be represented, interpreted, computationally analyzed, and synthesized through Digital Signal Processing (DSP), psychoacoustics, spatial audio, and Deep Learning (DL) approaches. The research connects perceptual and physical models of hearing, binaural and immersive acoustics, and dynamic acoustic-scene synthesis and augmentation techniques with semantic representations and modern \textit{machine-listening} systems. A central contribution concerns General-Purpose Audio Tagging (GP-AT) and Deep Audio Embedding (DAE) models, investigating their architectural properties, semantic knowledge, transferability, computational efficiency, and adaptation to specialized tasks. Developed reproducible research infrastructures, including \texttt{Torch-AMT}, \texttt{AudioSet-Tools}, \texttt{Torch-DAE}, and GP-AT evaluation frameworks, supporting dataset construction, metadata normalization, taxonomy-aware semantic alignment, model integration and deployment, profiling, and benchmarking. Experimental investigations addressed fine-tuning, knowledge transfer and distillation, classification, window-based Sound Event Detection (SED), and spatially grounded Sound Event Localization and Detection (SELD). Further contributions include modular and interpretable recognition methods based on One-Class-One-Network (OCON) architectures and Kolmogorov--Arnold Networks (KANs), together with computational tools for auditory representations and deployment-oriented model characterization. The broader investigation integrates soundscape studies, auditory perception, musicology, ecological acoustics, and semantic taxonomy analysis to examine the conceptual boundaries of conventional sound-event representations and establish foundations for richer, context-aware acoustic-scene interpretation and automatic reasoning.}
+
+    \cvResearchField{Funding}{Ministerial Decree No.~118/2023, Mission 4, Component 1, Investment 4.1; CUP E11I2300010000}
+
+    \cvResearchField{Coordinators}{Prof.~Ch.~Fabio Graziosi, Prof.~Piergiuseppe Di Marco, Prof.~Davide Di Ruscio}
+
+    \cvResearchField{Reference}{%
+      \href{https://phdict.disim.univaq.it/students/}{Ph.D. programme official page}
+    }
+  }
+
+\vspace{2mm}
+
+% ---------------------------------------------------------------------------
+% EAR -- Enacting Artistic Research
+% ---------------------------------------------------------------------------
+\cvResearchEntry
+  {Enacting Artistic Research (EAR) - WP3: Artificial and Collective Intelligence}
+  {Mar 2025--Feb 2026}
+  {Department of Electronic Music (MuEL)\\
+   Conservatory of Music ``A.~Casella'' (ConsAQ)\\Italy}
+  {%
+    \cvResearchField{Role}{AI Researcher \& Developer}
+
+    \cvResearchField{Brief description}{Conducted research and development within Working Group 3 (Artificial and Collective Intelligence) of the EAR project, investigating Artificial Intelligence (AI) methods for the computational analysis, semantic organization, and exploration of artistic-research archives, with particular attention to contemporary, electronic, and electroacoustic music. Developed a multimodal audio-representation pipeline centered on the pretrained EnCoDec encoder from Meta's AudioCraft framework, complemented by acoustic, psychoacoustic, and Music Information Retrieval (MIR) descriptors extracted through \texttt{LibROSA}, \texttt{Essentia}, and ad-hoc Digital Signal Processing (DSP) procedures. The representation integrates neural embeddings with temporal, spectral, rhythmic, tonal-centroid, and structural information to support the characterization of heterogeneous musical materials beyond conventional genre-based classification. The activity also involved the design of a semantic retrieval infrastructure combining vector databases (\texttt{ChromaDB}), knowledge graphs (\texttt{Neo4j}), and multimodal metadata management, with interfaces for uploading and organizing recordings, author information, textual documentation, and research publications. Particular attention was devoted to controlled, institutionally curated content acquisition and the integration of materials from the Society for Artistic Research (SAR) ecosystem, establishing the methodological basis for domain-oriented semantic retrieval and Retrieval-Augmented Generation (RAG) applications. The resulting research combines neural audio representation learning, computational musicology, and structured archival knowledge to support AI-assisted access to and interpretation of artistic-research materials. Scientific and artistic demonstrations were conducted through multimedia installations and conference presentations.}
+
+    \cvResearchField{Funding}{European Union -- NextGenerationEU, PNRR Mission 4, Component 1, Investment 3.4, Sub-investment T5 (EAR project, CUP B83C24001590005)}
+
+    \cvResearchField{Coordinators}{Prof.~Franco Ripa di Meana, M\textdegree{}~Daniela Macchione, M\textdegree{}~Maria Cristina De Amicis, M\textdegree{}~Alessio Gabriele}
+
+    \cvResearchField{Reference}{%
+      \href{https://abaroma.it/enacting-artistic-research/}{ABA Roma EAR official page};
+      \href{https://musel.consaq.it/progetti/ear-enacting-artistic-research/}{ConsAQ EAR project page};
+      \href{https://www.researchcatalogue.net/portals?portal=3258337}{EAR SAR - Research Catalogue portal}
+    }
+  }
+
+\vspace{2mm}
+
+% ---------------------------------------------------------------------------
+% Musical Metaverse -- PRIN 2022
+% ---------------------------------------------------------------------------
+\cvResearchEntry
+  {Musical Metaverse -- An Inclusive XR Platform for Networked Musical Interactions}
+  {Oct 2023--Oct 2025}
+  {Conservatory of Music ``A.~Casella''(ConsAQ)\\Italy}
+  {%
+    \cvResearchField{Role}{Technical Assistant and Research Collaborator}
+
+    \cvResearchField{Brief description}{Contributed to the multidisciplinary PRIN 2022 Musical Metaverse project, investigating technologies and evaluation methodologies for inclusive musical interaction across distributed physical and eXtended Reality (XR) environments. Worked as a technical and research collaborator supporting the Conservatory of L'Aquila in the examination, demonstration, and assessment of project technologies for musical composition, performance, education, and collaborative artistic practice. A principal scientific contribution was the co-authored IEEE publication \textit{The Musical Metaverse Research Project: A MusicTech Survey} (IEEE IS2 2025), which systematically organized the project's research developments around three complementary pillars: User-Centered Design (UCD), technological innovation, and application-oriented evaluation. The survey examined immersive musical interfaces, virtual instruments, accessibility and multisensory interaction, networked music performance (NMP), spatial audio rendering, edge/cloud computation, real-time Digital Signal Processing (DSP), and communication infrastructures. Its synthesis identified the joint importance of low-latency synchronization, reliable audio quality, embodied musical interaction, accessibility, and technological interoperability, demonstrating that these requirements must be considered across the complete distributed interaction chain. Complementary activities included technical support for immersive demonstrations, presentation of research prototypes, and the assessment of artistic and educational usability, connecting the project's engineering developments with the requirements of musicians, composers, and conservatory experimentation.}
+
+    \cvResearchField{Funding}{Italian Ministry of University and Research (MUR), PRIN 2022, PNRR Mission 4, Component 2, Investment 1.1, funded by the European Union -- NextGenerationEU; project code 2022CZWWKP}
+
+    \cvResearchField{Coordinators}{Prof.~Luca Turchet, M\textdegree{}~Agostino Di Scipio}
+
+    \cvResearchField{Reference}{%
+      \href{https://musel.consaq.it/progetti/prin2022-musical-metaverse/}{ConsAQ PRIN 2022 project page}
+    }
+  }
+
+\vspace{2mm}
+
+% ---------------------------------------------------------------------------
+% MOVIDA -- Industrial research collaboration
+% ---------------------------------------------------------------------------
+\cvResearchEntry
+  {MOVIDA -- Emergency Vehicle Siren Detection for Smart-City Systems}
+  {Apr 2024--Mar 2025}
+  {Design Methodologies for Embedded controllers, Wireless interconnect and System-on-chip (DEWS) Centre of Excellence\\
+   University of L'Aquila (UnivAQ), Tecnojest S.r.l.\\Italy}
+  {%
+    \cvResearchField{Role}{AI Researcher \& Developer}
+
+    \cvResearchField{Brief description}{Conducted industrial research and development on real-time Sound Event Detection (SED) for smart-city acoustic monitoring and adaptive traffic-management infrastructures, focusing on the automatic recognition of emergency-vehicle sirens in complex urban soundscapes. Developed and adapted a lightweight convolutional Deep Neural Network (DNN) based on PANNs audio representations, using Log-Mel spectrograms, task-specific dataset curation, fine-tuning, and hyperparameter optimization. Extended the original clip-level classification architecture toward continuous event-presence detection through adaptive windowing, confidence-dependent acoustic-context selection, temporal smoothing, and consecutive-detection validation, without requiring a recurrent SED model. Implemented and evaluated a real-time embedded prototype on Raspberry Pi 5, integrating live audio acquisition, asynchronous circular buffering, DNN inference, system profiling, and a remote monitoring interface. Experimental evaluation demonstrated that adaptive framing improved segment-level F1 from 72.19\% to 78.12\% for the Augmented-EV checkpoint on AudioSet-EV Strong, while reducing false-positive windows per recording by approximately 59--64\% across the evaluated configurations. Adaptive processing also reduced cumulative neural execution time while preserving continuous operation. Two one-hour live acquisition sessions completed without interruptions, demonstrating the practical feasibility of CPU-based streaming inference on resource-constrained hardware. The research established a deployable acoustic-monitoring prototype and informed subsequent developments in general-purpose audio-model adaptation, temporal inference, and robust event detection under variable acoustic conditions.}
+
+    \cvResearchField{Funding}{Internal DEWS (UnivAQ)--Tecnojest research collaboration}
+
+    \cvResearchField{Coordinators}{Prof.~L.~Pomante, Dr. Maurizio Berardo, Dr. Gianluca di Simone}
+
+    \cvResearchField{Reference}{%
+      \href{https://dews.univaq.it}{DEWS Centre of Excellence};
+      \href{https://www.invidea.it/downloads-1}{TecnoJest S.r.l. catalogue}
+    }
+  }
+
+\vspace{2mm}
+\clearpage
+% ============================================================================
+% TEACHING ACTIVITIES
+% ============================================================================
+\section{TEACHING ACTIVITY}
+
+% --------------------------------------------------------------------------
+% SEMINARS
+% --------------------------------------------------------------------------
+\cvTeachingCategory{SEMINARS}
+
+\cvTeachingEntry
+  {Fundamentals of Deep Learning for Audio Applications}
+  {15, 20, 23 May 2025}
+  {DREAM Ph.D. Programme\\
+   Conservatory of Music ``A.~Casella'' (ConsAQ)\\Italy}
+  {%
+    \cvTeachingField{Description}{Delivered a 3-session doctoral seminar (total: 9 hours) combining Deep Neural Network (DNNs) foundations with practical audio applications. Covered statistical and supervised Machine Learning (ML) paradigms, \textit{perceptrons}, MultiLayer Perceptrons (MLPs), Convolutional Neural Networks (CNNs), Deep Learning (DL) training and evaluation procedures, audio pre-processing and feature extraction for dataset design, with guided \texttt{PyTorch} and Google \texttt{Colab} exercises for classification, signal analysis, and music-oriented research (A.Y.~2024--2025).}
+
+    \cvTeachingField{References}{%
+      \href{https://www.consaq.it/offerta-formativa/phd/175-seminario-dottorale-2024-2025.html}{Official DREAM seminar programme}
+    }
+
+    \cvTeachingField{Coordinators}{M\textdegree{}~Agostino Di Scipio}
+  }
+
+
+% --------------------------------------------------------------------------
+% LECTURES
+% --------------------------------------------------------------------------
+\cvTeachingCategory{LECTURES}
+
+\cvTeachingEntry
+  {Listening to Architectures through DSP: Impulse Responses, Room Acoustics Descriptors, and Spatial Perception}
+  {22 Sep 2025}
+  {Statistical Signal Processing \& Multimedia (Master Course)\\
+   DISIM, University of L'Aquila (UnivAQ)\\Italy}
+  {%
+    \cvTeachingField{Description}{Delivered a 2-hour guest lecture on room acoustics as a Digital Signal Processing (DSP) problem, linking sound propagation and Room Impulse Responses (RIRs) to architectural and spatial perception. Introduced monaural, binaural, and Ambisonics-based measurement, Energy-Decay Curve (EDC) analysis, reverberation and clarity descriptors, and practical considerations for numerical estimation, supported by slides and \texttt{Python} examples (A.Y.~2025--2026).}
+
+    \cvTeachingField{References}{%
+      \href{https://www.ing.univaq.it/cdl/insegnamenti_docenti.php?codice=I4T}{Official degree-programme course listing}
+    }
+
+    \cvTeachingField{Coordinators}{Dr.~Claudia Rinaldi, Prof.~Piergiuseppe Di Marco}
+  }
+
+
+\cvTeachingEntry
+  {\textit{Cepstral} Features for Discrete Audio Signal \textit{Alanysis}}
+  {20 Dec 2023}
+  {Statistical Signal Processing \& Multimedia (Master Course)\\
+   DISIM, University of L'Aquila (UnivAQ)\\Italy}
+  {%
+    \cvTeachingField{Description}{Delivered a 4-hour guest lecture on \textit{cepstral} representations for audio and speech analysis. Examined the \textit{cepstrum}, \textit{quefrency}, \textit{liftering}, perceptually motivated filterbanks, logarithmic compression, and Discrete Cosine Transforms (DCT Type I-II), with examples of cepstral feature extraction, classification-oriented pre-processing, and \texttt{Python} examples (A.Y.~2023--2024).}
+
+    \cvTeachingField{References}{%
+      \href{https://www.ing.univaq.it/cdl/insegnamenti_docenti.php?codice=I4T}{Official degree-programme course listing}
+    }
+
+    \cvTeachingField{Coordinators}{Dr.~Claudia Rinaldi, Prof.~Piergiuseppe Di Marco}
+  }
+
+
+% --------------------------------------------------------------------------
+% THESIS AND RELATED SUPERVISION
+% --------------------------------------------------------------------------
+\cvTeachingCategory{THESIS}
+
+\cvTeachingEntry
+  {Carlo Palermo -- B.Sc. in Information Engineering (Control)}
+  {18 Jul 2025}
+  {DISIM\\
+   University of L'Aquila (UnivAQ)\\Italy\\[0.7mm]
+   \textbf{Degree mark:} 102/110\\
+   \textbf{Thesis score:} 10/10}
+  {%
+    \cvTeachingField{Description}{Co-supervised the Bachelor's thesis ``\emph{Design, Implementation, and Analysis of a VST Reverberator Based on Gardner's Model}'', addressing algorithmic reverberation, implementation in an audio plug-in, and technical characterization of the resulting reverberator.}
+
+    \cvTeachingField{References}{%
+      \href{https://tesionline.univaq.it/handle/20.500.12319/22157}{UniTesiAQ archive}
+    }
+
+    \cvTeachingField{Coordinators}{Dr.~Claudia Rinaldi (supervisor)}
+  }
+
+
+\cvTeachingEntry
+  {Matteo Angelucci -- B.Sc. in Information Engineering (TelCom)}
+  {19 Oct 2024}
+  {DISIM\\
+   University of L'Aquila (UnivAQ)\\Italy\\[0.7mm]
+   \textbf{Degree mark:} 103/110\\
+   \textbf{Thesis score:} 10/10}
+  {%
+    \cvTeachingField{Description}{Co-supervised the Bachelor's thesis ``\emph{Effects of Audio Scenarios on User Perception and Immersion in Virtual Reality}'', examining how auditory-scene design relates to perceived immersion and user experience in virtual environments.}
+
+    \cvTeachingField{References}{%
+      \href{https://tesionline.univaq.it/handle/20.500.12319/18319}{UniTesiAQ archive}
+    }
+
+    \cvTeachingField{Coordinators}{Dr.~Claudia Rinaldi (supervisor)}
+  }
+
+
+\cvTeachingEntry
+  {Riccardo Prosperococco -- Course Project Tutoring}
+  {A.Y. 2023--2024}
+  {Statistical Signal Processing \& Multimedia (Master Course)\\
+   DISIM, University of L'Aquila (UnivAQ)\\Italy\\[0.7mm]
+   \textbf{Exam mark:} 30/30 \textit{cum laude}}
+  {%
+    \cvTeachingField{Description}{Provided project tutoring for the Master's-level Statistical Signal Processing \& Multimedia examination, focusing on the theory and MATLAB implementation of Human Factor Cepstral Coefficients (HFCCs), including filterbank-based audio representation and numerical feature extraction.}
+
+    \cvTeachingField{References}{%
+      \href{https://www.ing.univaq.it/cdl/insegnamenti_docenti.php?codice=I4T}{Official degree-programme course listing}
+    }
+
+    \cvTeachingField{Coordinators}{Dr.~Claudia Rinaldi, Prof.~Piergiuseppe Di Marco}
+  }
+\vspace{2mm}
+\clearpage
+
+% ============================================================================
+% SOCIETY MEMBERSHIP & ACTIVITY
+% ============================================================================
+\section{SOCIETY MEMBERSHIP \& ACTIVITY}
+
+% ---------------------------------------------------------------------------
+% Affiliations, memberships, and professional research communities
+% ---------------------------------------------------------------------------
+\cvSocietyCategory{AFFILIATIONS}
+
+{\footnotesize
+\textbf{Professional communities:}
+Institute of Electrical and Electronics Engineers (IEEE; Graduate Student Member, Region 8--Italy Section),
+European Association for Signal Processing (EURASIP),
+Detection and Classification of Acoustic Scenes and Events (DCASE) community,
+International Society for Music Information Retrieval (ISMIR),
+Associazione di Informatica Musicale Italiana (AIMI),
+Society for Artistic Research (SAR),
+Internet of Sounds Research Network (IoS-RN).
+\par\vspace{1.5mm}
+
+\textbf{IEEE societies, initiatives, and technical communities:}
+IEEE Young Professionals,
+IEEE Communications Society,
+IEEE Computational Intelligence Society,
+IEEE Computer Society,
+IEEE Control Systems Society,
+IEEE Information Theory Society,
+IEEE Signal Processing Society,
+Cloud Computing Technical Community,
+Distributed Processing Technical Community,
+High Performance Technical Community,
+Robotics and Automation Technical Committee on Machine Learning for Automation,
+Intelligent Informatics Technical Community,
+Internet of Things Community,
+Multimedia Computing Technical Community,
+Parallel Processing Technical Community,
+Pattern Analysis \& Machine Intelligence Technical Community,
+Real-Time Systems Technical Community.
+\par}
+
+\vspace{2mm}
+% ---------------------------------------------------------------------------
+% Journal and editorial peer review
+% ---------------------------------------------------------------------------
+\cvSocietyCategory{JOURNALS}
+
+\cvSocietyRole{Peer Reviewer}
+  {\emph{IEEE Transactions on Audio, Speech and Language Processing} (IEEE TASLP)}
+  {2025--2026}
+
+\cvSocietyRole{Peer Reviewer}
+  {\emph{Journal on Audio, Speech, and Music Processing} (Springer Nature; formerly EURASIP JASMP)}
+  {2026}
+
+\cvSocietyRole{Sub-reviewer}
+  {\emph{IEEE Transactions on Circuits and Systems I: Regular Papers} (IEEE TCAS-I)}
+  {2025}
+
+\vspace{2mm}
+% ---------------------------------------------------------------------------
+% Conference and workshop peer review
+% ---------------------------------------------------------------------------
+\cvSocietyCategory{CONFERENCES \& WORKSHOPS}
+
+\cvSocietyRole{Peer Reviewer}
+  {\emph{IEEE International Symposium on the Internet of Sounds} (IS\textsuperscript{2}); Erlangen, L'Aquila, Cannes}
+  {2024, 2025, 2026}
+
+\cvSocietyRole{Peer Reviewer}
+  {\emph{Next-Generation Multimedia Services at the Edge} (NGMSE), co-located with IEEE ISCC; Paris, Bologna, Vilamoura}
+  {2024, 2025, 2026}
+
+\cvSocietyRole{Peer Reviewer}
+  {\emph{Linux Audio Conference} (LAC); music and music-related submissions (2025), general reviewing (2026)}
+  {2025, 2026}
+
+\cvSocietyRole{Peer Reviewer}
+  {\emph{XXV Colloquio di Informatica Musicale} (CIM--AIMI), L'Aquila, Italy}
+  {2026}
+
+\cvSocietyRole{Peer Reviewer}
+  {\emph{IEEE Vehicular Technology Conference -- Spring}, 3rd Workshop on Mission Critical Communications, Oslo, Norway}
+  {2025}
+
+\vspace{2mm}
+% ---------------------------------------------------------------------------
+% Programme committees and organizational appointments
+% ---------------------------------------------------------------------------
+\cvSocietyCategory{ORGANIZATION PROGRAMS}
+
+\cvSocietyRole{Student Volunteer Coordinator}
+  {6th IEEE International Symposium on the Internet of Sounds (IS\textsuperscript{2}), L'Aquila, Italy; \href{https://internetofsounds2025.ieee-is2.org/}{Official website}}
+  {2025}
+
+\cvSocietyRole{Technical Program Committee Member}
+  {NGMSE workshop at IEEE ISCC; \href{https://sites.google.com/view/ngmse2025/home}{Bologna 2025}, \href{https://sites.google.com/view/ngmse2026/home}{Vilamoura 2026}}
+  {2025, 2026}
+\vspace{2mm}
+
+
+% ==========================================================================
+% ACHIEVEMENTS & AWARDS
+% ==========================================================================
+\section{ACHIEVEMENTS \& AWARDS}
+
+% --------------------------------------------------------------------------
+% XV Premio Nazionale delle Arti -- First Prize
+% --------------------------------------------------------------------------
+\cvAwardEntry
+  {XV Premio Nazionale delle Arti -- First Prize (Category D)}
+  {2021}
+  {W. Koto\'nski -- ``Etiuda na jedno uderzenie w talerz'' (Study for One Cymbal Stroke)}
+  {Awarded for the realization and performance of an original real-time digital re-synthesis environment for a historical electroacoustic composition, involving score following and computational sound reconstruction.}
+  {\href{https://www.consaq.it/35-xv-premio-nazionale-delle-arti-vincitori-sez-musica-elettronica.html}{Official competition results}}
+
+
+% --------------------------------------------------------------------------
+% XV Premio Nazionale delle Arti -- Special Mention
+% --------------------------------------------------------------------------
+\cvAwardEntry
+  {XV Premio Nazionale delle Arti -- Special Mention (Category A)}
+  {2021}
+  {S. Giacomelli -- ``\ldots dans L'Espace (inside my bedroom)''}
+  {Original octophonic acousmatic composition based on live acoustic feedback, recognized by the jury for the integration of sound material and musical form.}
+  {\href{https://www.consaq.it/35-xv-premio-nazionale-delle-arti-vincitori-sez-musica-elettronica.html}{Official competition results}}
+
+
+% --------------------------------------------------------------------------
+% XIV Premio Nazionale delle Arti -- Finalist
+% --------------------------------------------------------------------------
+% NOTE: The official results confirm finalist status.
+% Replace "Finalist" with "Second Place" only if documentary
+% evidence of the ranking is available.
+
+\cvAwardEntry
+  {XIV Premio Nazionale delle Arti -- Finalist (Category B)}
+  {2019}
+  {Elec3 Laptop Trio -- ``Portrait.elec3'' (S. Giacomelli, D. Scorranese, L. Canzonetti)}
+  {Collaborative live-electronics performance with quadraphonic sound diffusion, real-time soundscape processing, and digital feedback.}
+  {\href{https://www.consaq.it/eventi-e-attivita/concorsi-e-audizioni/70-finalisti-e-vincitori-del-xiv-premio-delle-arti-sez-musica-elettronica-e-n-t.html}{Official finalists and winners}}
+
+
+% --------------------------------------------------------------------------
+% XIII Premio Nazionale delle Arti -- Sound Direction
+% --------------------------------------------------------------------------
+\cvAwardEntry
+  {XIII Premio Nazionale delle Arti -- First Prize (Category B; Sound Direction)}
+  {2018}
+  {M. Di Berardino -- ``Trasfigurazioni materiche II''}
+  {Sound direction for the award-winning electroacoustic work for frame drum, electric motor, and live electronics. The prize was awarded to the work/composer.}
+  {\href{https://musel.consaq.it/2018/10/06/xiii-premio-nazionale-delle-arti-musica-elettronica-selezioni-finali/}{Competition records}}
+
+
+% ==========================================================================
+% PUBLICATIONS
+% ==========================================================================
+
+% Prevent the section heading from being orphaned at the foot of a page.
+\Needspace{8\baselineskip}
+\section{PUBLICATIONS}
+
+% Include every bibliographic record; display only assigned categories.
+\nocite{*}
+
+% --------------------------------------------------------------------------
+% JOURNALS
+% --------------------------------------------------------------------------
+\cvPublicationCategory{JOURNAL ARTICLES}
+
+\printbibliography[
+  category=pubjournals,
+  env=cvjournals,
+  heading=none
+]
+\vspace{2mm}
+% --------------------------------------------------------------------------
+% CONFERENCE PROCEEDINGS
+% --------------------------------------------------------------------------
+\cvPublicationCategory{CONFERENCE PROCEEDINGS}
+
+\printbibliography[
+  category=pubconferences,
+  env=cvconferences,
+  heading=none
+]
+\vspace{2mm}
+% --------------------------------------------------------------------------
+% DATASETS, PREPRINTS, POSTERS AND OTHERS
+% --------------------------------------------------------------------------
+\cvPublicationCategory{DATASETS, PREPRINTS \& POSTERS}
+
+\printbibliography[
+  category=pubother,
+  env=cvother,
+  heading=none
+]
+\vspace{2mm}
+% --------------------------------------------------------------------------
+% DEMONSTRATIONS
+% --------------------------------------------------------------------------
+\cvPublicationCategory{DEMONSTRATIONS}
+
+\printbibliography[
+  category=pubdemos,
+  env=cvdemos,
+  heading=none
+]
+\vspace{2mm}
+
+
+% ==========================================================================
+% ARTISTIC PRODUCTION & CONCERTS
+% ==========================================================================
+\section{ARTISTIC PRODUCTION \& CONCERTS}
+
+My artistic and technological practice focuses on adaptive multichannel acoustic feedback systems, real-time signal processing, and the interaction between sound, space, and adaptive musical performance. Research and creative activities encompass autonomous sound installations, live electronics with acoustic instruments, spatial sound synthesis and diffusion, and the development of interactive DSP systems using Max, FAUST and Python.
+
+\vspace{2mm}
+
+{\footnotesize\color{gray}\itshape
+Unless otherwise indicated, contributions include sound direction and audio
+technical support.\par}
+\vspace{2mm}
+
+% --------------------------------------------------------------------------
+% CONCERTS, PERFORMANCES AND INSTALLATIONS
+% --------------------------------------------------------------------------
+\cvArtisticCategory{CONCERTS \& SOUND INSTALLATIONS}
+
+\cvArtisticEntry
+  {European Researchers' Night -- TESSELA (interactive installation)}
+  {Sep 2025}
+  {Accademia di Belle Arti di Roma\\Campo Boario, Rome, Italy}
+  {%
+    \cvArtisticField{Work}{\emph{TESSELA}, interactive audiovisual installation developed within EAR--WP3 and the KOBI artistic-research ecosystem.}
+    \cvArtisticField{Contribution}{Audio development and technological-artistic collaboration within the EAR research team.}
+    \cvArtisticField{Reference}{\href{https://abaroma.it/en/ear-enacting-artistic-research-participates-in-the-european-researchers-night/}{Official EAR event report}}
+  }
+
+\cvArtisticEntry
+  {VI Concerti di Studio di Primavera}
+  {2022}
+  {Auditorium ``E. Morricone''\\University of Rome Tor Vergata, Italy}
+  {%
+    \cvArtisticField{Work}{N. Collins, \emph{Pea Soup}, with C. Rinaldi (trumpet).}
+    \cvArtisticField{Contribution}{Live electronics and performance of the feedback-based electroacoustic system.}
+  }
+
+\cvArtisticEntry
+  {EMUFestSABINA 2022}
+  {2022}
+  {Teatro Comunale, Vicolo Primo\\Poggio Moiano (Rieti), Italy}
+  {%
+    \cvArtisticField{Programme}{G. Boccio, \emph{Percorsi Armonici} (cello and live electronics); B. Truax, \emph{Nightwatch} (marimba); W. Koto\'nski, \emph{Etiuda na jedno uderzenie w talerz}.}
+    \cvArtisticField{Contribution}{Live electronics with G. Boccio; concert sound direction and realization of electroacoustic repertoire.}
+  }
+
+\cvArtisticEntry
+  {VII ElettroAQustica Concert Series}
+  {2022}
+  {Auditorium ``Shigeru Ban''\\Conservatory ``A. Casella'', L'Aquila, Italy}
+  {%
+    \cvArtisticField{Work}{B. Truax, \emph{Nightwatch}, performed by A. Gizzi (marimba).}
+    \cvArtisticField{Contribution}{Electroacoustic concert sound direction and multichannel reproduction.}
+  }
+
+\cvArtisticEntry
+  {ElettroAQustica Ensemble at MAXXI L'Aquila}
+  {18 Nov 2022}
+  {MAXXI L'Aquila\\L'Aquila, Italy}
+  {%
+    \cvArtisticField{Programme}{B. Truax, \emph{Nightwatch}; A. Lucier, \emph{Music for Pure Waves, Bass Drums and Acoustic Pendulums}; A. Di Scipio, \emph{Ecosistemico Udibile n. 1}, among other works.}
+    \cvArtisticField{Contribution}{Sound direction with D. Scorranese; ensemble participation in a multichannel electroacoustic concert.}
+    \cvArtisticField{Reference}{\href{https://musel.consaq.it/events/elettroaqustica-ensemble-in-concerto-al-maxxi-laquila-2/}{Official concert programme}}
+  }
+
+\cvArtisticEntry
+  {I Suoni Narranti -- Municipal Music Season of Bisenti}
+  {2022}
+  {Bisenti (Teramo), Italy}
+  {%
+    \cvArtisticField{Work}{L. Bellini and F. Di Pace, \emph{MusiCola: Leggende del Mediterraneo}, with the ``A. Casella'' Orchestra.}
+    \cvArtisticField{Contribution}{Concert audio technical support and sound direction.}
+  }
+
+\cvArtisticEntry
+  {L'Organo nel Tempo -- 59th Festival di Nuova Consonanza}
+  {10 Dec 2022}
+  {Chiesa di San Giorgio\\Rieti, Italy}
+  {%
+    \cvArtisticField{Work}{S. Giacomelli, \emph{\ldots dans l'Espace Orgue} (premiere), with F. Gianfreda (pipe organ).}
+    \cvArtisticField{Contribution}{Commissioned composition, digital/analog feedback-system development, and live-electronics performance.}
+    \cvArtisticField{Reference}{\href{https://nuovaconsonanza.archiui.com/cataloga/media/nuovaconsonanza/images/4/6/51165_ca_object_representations_media_4638_original.pdf}{Festival programme}}
+  }
+
+\cvArtisticEntry
+  {ArteScienza 2022 -- Ecoforme}
+  {2022}
+  {Goethe-Institut, Aula 114\\Rome, Italy}
+  {%
+    \cvArtisticField{Work}{S. Giacomelli, \emph{\ldots dans l'Espace}, interactive, site-responsive electroacoustic installation.}
+    \cvArtisticField{Contribution}{Composition, interactive feedback-system design, and installation realization.}
+    \cvArtisticField{Reference}{\href{https://crm-music.it/eventi/eventi-passati/artescienza-2022-inaugurazione.html}{Official festival programme}}
+  }
+
+\cvArtisticEntry
+  {Musica in Mostra -- Contrapposizioni e Convergenze}
+  {22--24 Apr 2022}
+  {Museo Nazionale di Castel Sant'Angelo\\Rome, Italy}
+  {%
+    \cvArtisticField{Programme}{Electroacoustic listening programme, including S. Giacomelli, \emph{\ldots dans l'Espace}.}
+    \cvArtisticField{Contribution}{Programme coordination with M. C. De Amicis and D. Scorranese; acousmatic sound presentation.}
+    \cvArtisticField{Reference}{\href{https://cultura.gov.it/comunicato/musica-in-mostra-contrapposizioni-e-convergenze}{Italian Ministry of Culture announcement}}
+  }
+
+\cvArtisticEntry
+  {XVI Premio Nazionale delle Arti -- Electroacoustic Performance}
+  {7 Oct 2022}
+  {Conservatory ``A. Casella''\\L'Aquila, Italy}
+  {%
+    \cvArtisticField{Work}{A. Lucier, \emph{Music for Pure Waves, Bass Drums and Acoustic Pendulums}.}
+    \cvArtisticField{Contribution}{Technical realization, live electronic performance, and sound direction for the historic electroacoustic repertoire.}
+    \cvArtisticField{Reference}{\href{https://musel.consaq.it/wp-content/uploads/2022/09/LIBRETTO_elettroAQustica-PNA_2022_web.pdf}{Official competition programme}}
+  }
+
+\cvArtisticEntry
+  {EMUFestSABINA 2021}
+  {2021}
+  {Teatro Comunale, Vicolo Primo\\Poggio Moiano (Rieti), Italy}
+  {%
+    \cvArtisticField{Programme}{C. Rinaldi, \emph{Ti Prendo per Mano}; N. Collins, \emph{Pea Soup}; M. Pennese, \emph{Or-mai} (premiere); S. Giacomelli, \emph{\ldots dans l'Espace (inside my bedroom)}.}
+    \cvArtisticField{Contribution}{Live electronics, concert sound direction, and presentation of an original electroacoustic composition.}
+  }
+
+\cvArtisticEntry
+  {Festa della Musica -- EMUFestSABINA}
+  {28 Jun 2021}
+  {Chiesa di San Rufo\\Rieti, Italy}
+  {%
+    \cvArtisticField{Work}{N. Collins, \emph{Pea Soup}, with C. Rinaldi (trumpet) and M. Pennese (trombone).}
+    \cvArtisticField{Contribution}{Sound/video direction and performance realization of a site-dependent electroacoustic feedback system.}
+    \cvArtisticField{Reference}{\href{https://sabinaelettroacustica.it/eventi/2021/festa-della-musica-2021/}{Official event programme}}
+  }
+
+\cvArtisticEntry
+  {ArteScienza 2021}
+  {2021}
+  {Goethe-Institut, Giardino Basso\\Rome, Italy}
+  {%
+    \cvArtisticField{Work}{S. Giacomelli, \emph{\ldots dans l'Espace Acousmatique}.}
+    \cvArtisticField{Contribution}{Original electroacoustic composition and acousmatic sound presentation.}
+  }
+
+\cvArtisticEntry
+  {EMUFestSABINA 2020}
+  {2020}
+  {Chiesa di San Martino\\Poggio Moiano (Rieti), Italy}
+  {%
+    \cvArtisticField{Work}{S. Giacomelli, \emph{\ldots dans l'Espace} (premiere).}
+    \cvArtisticField{Contribution}{Original composition and performance based on electroacoustic feedback and spatial diffusion.}
+    \cvArtisticField{Reference}{\href{https://www.youtube.com/watch?v=kKrkKkiLybc}{Video documentation}}
+  }
+
+\cvArtisticEntry
+  {IV ElettroAQustica Concert Series}
+  {2018}
+  {Auditorium ``Shigeru Ban''\\Conservatory ``A. Casella'', L'Aquila, Italy}
+  {%
+    \cvArtisticField{Work}{G. Scurti, \emph{Ricercare su un Respiro Sospeso} (premiere), with G. Scurti (bayan).}
+    \cvArtisticField{Contribution}{Software realization, live-electronics processing, and sound direction.}
+  }
+
+\cvArtisticEntry
+  {Micro-Fonie -- Le Forme del Suono}
+  {2018}
+  {Auditorium ``R. Caetani''\\Conservatory ``O. Respighi'', Latina, Italy}
+  {%
+    \cvArtisticField{Work}{K. Stockhausen, \emph{Mikrophonie I}.}
+    \cvArtisticField{Contribution}{Digital implementation of the electroacoustic control processes and tam-tam performance.}
+  }
+
+\cvArtisticEntry
+  {XXII Colloquio di Informatica Musicale (CIM)}
+  {Nov 2018}
+  {Conservatory ``J. Tomadini''\\Udine, Italy}
+  {%
+    \cvArtisticField{Work}{S. Giacomelli, \emph{I\_Side \#2 (Flow of Sensations)}, acousmatic composition.}
+    \cvArtisticField{Contribution}{Original acousmatic composition and presentation; sound direction by M. Di Berardino.}
+    \cvArtisticField{Reference}{\href{https://www.youtube.com/watch?v=PbEtyZvUdTU}{Recording of the work}}
+  }
+
+\cvArtisticEntry
+  {III ElettroAQustica Concert Series}
+  {2017}
+  {Auditorium ``Shigeru Ban''\\Conservatory ``A. Casella'', L'Aquila, Italy}
+  {%
+    \cvArtisticField{Work}{G. Boccio, \emph{Percorsi Armonici} (premiere), with G. Boccio (cello).}
+    \cvArtisticField{Contribution}{Live electronics and sound direction.}
+  }
+
+\cvArtisticEntry
+  {I Cantieri dell'Immaginario -- VI Edition}
+  {2017}
+  {Museo Nazionale d'Abruzzo (MUNDA)\\L'Aquila, Italy}
+  {%
+    \cvArtisticField{Work}{K. Stockhausen, \emph{Mikrophonie I}.}
+    \cvArtisticField{Contribution}{Digital realization and tam-tam performance within the ElettroAQustica ensemble.}
+  }
+
+\cvArtisticEntry
+  {Scarlatti Lab Electronics}
+  {2017}
+  {Domus Ars\\Naples, Italy}
+  {%
+    \cvArtisticField{Work}{K. Stockhausen, \emph{Mikrophonie I}.}
+    \cvArtisticField{Contribution}{Digital realization and tam-tam performance within the ElettroAQustica ensemble.}
+  }
+
+% --------------------------------------------------------------------------
+% SELECTED AUDIO AND MULTIMEDIA PRODUCTIONS
+% --------------------------------------------------------------------------
+\cvArtisticCategory{AUDIO \& MULTIMEDIA PRODUCTIONS}
+
+\cvArtisticEntry
+  {Neuma Records -- Archimedes}
+  {Sep--Dec 2021}
+  {Neuma Records}
+  {%
+    \cvArtisticField{Work}{J. Dashow, \emph{Archimedes}, multimedia opera in three acts.}
+    \cvArtisticField{Contribution}{Audiovisual direction, editing and synchronization of the approximately three-hour work; binaural audio rendering for its online video presentation.}
+  }
+
+\cvArtisticEntry
+  {Banda Musicale dell'Aterno}
+  {Sep--Dec 2021}
+  {Conservatory ``A. Casella''\\L'Aquila, Italy}
+  {%
+    \cvArtisticField{Work}{Recording and premixing for the ensemble's eponymous CD production.}
+    \cvArtisticField{Contribution}{Location recording with Decca Tree and instrument/choir spot-microphone techniques; audio premixing.}
+  }
+\clearpage
+
+% ==========================================================================
+% TECHNICAL AND PROFESSIONAL SKILLS
+% ==========================================================================
+\section{TECHNICAL \& PROFESSIONAL SKILLS}
+
+\cvSkillField{Languages}{Italian (native), English (working proficiency -- CEFR B2)}
+\vspace{1mm}
+\cvSkillField{Programming \& Software Development}{Python, JavaScript, Java, Bash, HTML/CSS, MATLAB\textsuperscript{\textregistered}, Three.js, OpenGL, C++, CUDA C++, NVIDIA Warp}
+\vspace{1mm}
+\cvSkillField{Real-Time Audio DSP \& Plugin Development}{Max, Gen$\sim$, RNBO, Jitter, Pure Data (Plug Data, Purr Data), FAUST, JUCE, Max SDK, Web Audio API, Web Audio Modules (WAM), WebAssembly.}
+\vspace{1mm}
+\cvSkillField{Scientific Computing \& Machine Learning}{NumPy, Numba, CuPy, pandas, SciPy, Matplotlib, Seaborn, scikit-learn, PyTorch, PyTorch Lightning, TorchMetrics, TorchAudio, TorchVision, TensorFlow, TensorBoard, ONNX, Hugging Face, einops, fvcore, torchinfo, Weights \& Biases, SimPy, CodeCarbon, psutil}
+\vspace{1mm}
+\cvSkillField{Audio, Digital Signal Processing, GUI}{librosa, Essentia, soundfile, sounddevice, PyAudio, Mido, music21, dcase\_util, sed\_eval, TorchLibrosa, resampy, Mutagen, FFmpeg, yt-dlp, PyQt5, PyQt6}
+\vspace{1mm}
+\cvSkillField{VC \& CI/CD, Database, Maintenance}{Git, GitHub, GitLab, GitHub Actions, CMake, SQLite, ChromaDB, Neo4j, Sphinx, Read the Docs, uv, Typer, PyYAML, Pydantic, pytest, Ruff, mypy, pytest-cov, PyPI (test), JSON Schema, HTTP/REST API, WebSocket, AnyDesk, TeamViewer}
+\vspace{1mm}
+\cvSkillField{IDEs \& AI}{Visual Studio Code, PyCharm, Anaconda, Jupyter Notebook/JupyterLab, Google Colab, Lightning AI Studio, Cursor, Google Antigravity, Sublime Text, Claude Code (CLI, App), OpenAI Codex, MCP, Skills}
+\vspace{1mm}
+\cvSkillField{Office}{MS Windows, MacOS, Linux, Proxmox, VMware, Overleaf (LaTeX), BibTeX/Biber, Zotero, Markdown, MS Office suite, Google Workspace}
+\vspace{1mm}
+\cvSkillField{Audio/Video and Multimedia}{REAPER, Ableton Live, Pro Tools, Audacity, Adobe Audition, Sonic Visualiser, TouchDesigner, DaVinci Resolve, Acousmographe, IAnalyse}
+\vspace{1mm}
+
+
+% ==========================================================================
+% FINAL DECLARATION -- DATA PROTECTION, REPRODUCTION, AND SIGNATURE
+% ==========================================================================
+
+\par\vspace{30mm}
+\Needspace{12\baselineskip}
+
+\noindent
+{\footnotesize
+
+\textbf{Declaration of accuracy.}
+Pursuant to Articles 46 and 47 of Italian Presidential Decree
+No.~445/2000, insofar as applicable, I declare under my own
+responsibility that the qualifications, appointments, and activities
+reported in this curriculum vitae are true and accurate. I acknowledge
+the consequences of false declarations under Articles 75 and 76
+of the same Decree.
+
+\par\vspace{1.5mm}
+
+\textbf{Personal data protection.}
+Personal data contained herein may be processed for recruitment,
+academic and professional evaluation, and related administrative
+purposes, in accordance with Regulation (EU) 2016/679 (GDPR) and
+Italian Legislative Decree No.~196/2003, as amended, on an
+appropriate legal basis.
+
+\par\vspace{1.5mm}
+
+\textbf{Reproduction and publication.}
+Submission of this document does not constitute general authorization
+for its unrestricted reproduction, redistribution, or public
+dissemination. Any further use remains subject to applicable
+data-protection legislation, intellectual-property rights, and
+statutory obligations or exceptions.
+
+\par}
+
+% --------------------------------------------------------------------------
+% SIGNATURE -- Reserved area at the bottom-right of the final page
+% --------------------------------------------------------------------------
+
+\par\vfill
+
+\noindent
+\begin{minipage}[b]{0.45\textwidth}
+  \raggedright
+  {\footnotesize Date:\ \rule{30mm}{0.35pt}\par}
+\end{minipage}%
+\hfill%
+\begin{minipage}[b]{0.42\textwidth}
+  \centering
+
+  {\footnotesize\itshape Signature\par}
+
+  % Reserved for a handwritten signature.
+  \vspace{15mm}
+
+  % Optional: insert a scanned signature for a private PDF.
+  % \includegraphics[height=12mm,keepaspectratio]{signature.png}
+
+  \rule{0.92\linewidth}{0.35pt}\par
+  \vspace{0.7mm}
+  {\footnotesize Stefano Giacomelli\par}
+
+\end{minipage}
+
+% ==========================================================================
+
+\end{document}

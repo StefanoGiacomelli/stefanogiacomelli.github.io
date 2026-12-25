@@ -1,4 +1,4 @@
-"""Generate the public Pages directory from a sibling checkout of Academic_CV."""
+"""Generate the public Pages directory from data/ in this repository."""
 import os, shutil, subprocess, sys
 from pathlib import Path
 from html.parser import HTMLParser
@@ -22,14 +22,17 @@ def build(inputs):
     for name in ['main.tex','publications.bib','cnr_ispc.png','disim_univaq.png',pdf.name]:
         file=inputs/name
         if file.is_symlink() or not file.is_file() or file.stat().st_size==0:
-            raise SystemExit('Missing or invalid file in Academic_CV: '+name)
+            raise SystemExit('Missing or invalid file in data/: '+name)
     if not pdf.read_bytes().startswith(b'%PDF-') or b'%%EOF' not in pdf.read_bytes()[-2048:]:
         raise SystemExit('Invalid or incomplete PDF')
-    if (inputs/'.git').exists():
+    if (inputs.parent/'.git').exists() or (inputs/'.git').exists():
         def last(*paths):
             return subprocess.check_output(['git','-C',str(inputs),'log','-1','--format=%H','--',*paths],text=True).strip()
-        if not last(pdf.name) or last(pdf.name,'main.tex','publications.bib')!=last(pdf.name):
-            raise SystemExit('CV source newer than PDF. Commit the reviewed PDF in Academic_CV before deploying.')
+        # The reviewed PDF was already tracked before the first import of main.tex.
+        added=subprocess.check_output(['git','-C',str(inputs),'log','-1','--diff-filter=A','--format=%H','--','main.tex'],text=True).strip()
+        latest=last(pdf.name,'main.tex','publications.bib')
+        if not last(pdf.name) or not latest or latest not in {added,last(pdf.name)}:
+            raise SystemExit('CV source newer than PDF. Commit the reviewed PDF in data/ before deploying.')
     job=subprocess.run([sys.executable,'assemble.py'],env={**os.environ,'CV_SOURCE':str(inputs)},capture_output=True,text=True)
     if job.returncode:
         if not os.getenv('GITHUB_ACTIONS'):print(job.stderr,file=sys.stderr)
@@ -61,4 +64,5 @@ def build(inputs):
         raise SystemExit('Unexpected file in Pages output')
     print('Validated page, navigation, PDF and legacy links.')
 if __name__=='__main__':
-    build(Path(sys.argv[1]).resolve())
+    source=Path(sys.argv[1]).resolve() if len(sys.argv)>1 else Path(__file__).resolve().parents[1]/'data'
+    build(source)

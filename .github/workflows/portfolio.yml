@@ -3,8 +3,6 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
-  repository_dispatch:
-    types: [cv-updated]
 
 permissions:
   contents: read
@@ -21,25 +19,11 @@ jobs:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
-      - uses: actions/checkout@v4
-        with:
-          repository: StefanoGiacomelli/Academic_CV
-          token: ${{ secrets.CV_REPO_TOKEN }}
-          ref: main
-          persist-credentials: false
-          path: .cv-source
           fetch-depth: 0
-          sparse-checkout-cone-mode: false
-          sparse-checkout: |
-            /main.tex
-            /publications.bib
-            /cnr_ispc.png
-            /disim_univaq.png
-            /Academic_CV.pdf
       - name: Render and validate public files
         run: |
           python3 site/refresh.py || echo "::warning::Using bundled GitHub statistics."
-          python3 site/build.py .cv-source
+          python3 site/build.py
       - uses: actions/upload-pages-artifact@v4
         if: github.ref == 'refs/heads/main'
         with:

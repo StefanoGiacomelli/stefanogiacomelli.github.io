@@ -1,15 +1,7 @@
 exclude:
   - site
-  - assets
-  - css
-  - js
-  - node_modules
-  - package.json
-  - package-lock.json
   - README.md
-  - data/artworks.tex
+  - data/main.tex
   - data/publications.bib
-  - data/projects.json
-  - data/music.json
-  - data/cv-timeline.json
-  - data/i18n
+  - data/cnr_ispc.png
+  - data/disim_univaq.png
