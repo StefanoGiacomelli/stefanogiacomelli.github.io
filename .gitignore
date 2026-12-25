@@ -8,3 +8,4 @@ data/*
 !data/Academic_CV.pdf
 !data/cnr_ispc.png
 !data/disim_univaq.png
+site/dist/

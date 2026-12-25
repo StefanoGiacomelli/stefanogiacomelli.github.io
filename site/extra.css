@@ -13,28 +13,25 @@
 h3{font:400 clamp(41px,4.35vw,76px)/1.01 sgGeo,Arial;letter-spacing:-.055em}
 h3 em{font-size:1.16em}
 .booktitle h3 em{display:block}
-.pre,.booktitle>a{margin-top:22px;font-size:clamp(14px,1.14vw,19px);color:var(--mist);max-width:23em;text-wrap:pretty}
+.pre{margin-top:22px;font-size:clamp(14px,1.14vw,19px);color:var(--mist);max-width:23em;text-wrap:pretty}
 .external{gap:7px;line-height:1.2;font-size:clamp(14px,1vw,17px)}
 .external svg,.source svg:last-child{width:14px;height:14px;color:var(--accent)}
 summary{display:flex;cursor:pointer;list-style:none;align-items:baseline;gap:16px;min-height:44px}
 summary::-webkit-details-marker{display:none}
-.fold,.group,.paper{border-bottom:1px solid var(--rule)}
+.fold,.paper{border-bottom:1px solid var(--rule)}
 .fold summary{display:grid;grid-template-columns:clamp(114px,12vw,210px) minmax(0,1fr) 22px;padding:24px 0}
 .fold summary small,.meta{font:400 clamp(13px,1.02vw,17px)/1.35 sgSans,Arial;color:var(--mist);letter-spacing:-.01em}
-.fold summary i,.group>summary:after{color:var(--accent);font:400 25px/1 sgGeo,Arial;justify-self:end}
-.fold summary i:after,.group>summary:after{content:"+"}
-.fold[open] summary i:after,.group[open]>summary:after{content:"−"}
-.fold h4,.paper h4,.widget h4,.group>summary{font:400 clamp(21px,1.94vw,34px)/1.17 sgGeo,Arial;letter-spacing:-.035em;margin:0;text-wrap:pretty}
+.fold summary i{color:var(--accent);font:400 25px/1 sgGeo,Arial;justify-self:end}
+.fold summary i:after{content:"+"}
+.fold[open] summary i:after{content:"−"}
+.fold h4,.paper h4,.widget h4{font:400 clamp(21px,1.94vw,34px)/1.17 sgGeo,Arial;letter-spacing:-.035em;margin:0;text-wrap:pretty}
 .fold h4,.widget h4{transition:color .22s}
-.fold summary p,.paper p,.curate p,.sync{font-size:clamp(14px,1.06vw,18px);line-height:1.51;color:var(--mist);margin-top:7px;overflow-wrap:anywhere}
+.fold summary p,.paper p,.sync{font-size:clamp(14px,1.06vw,18px);line-height:1.51;color:var(--mist);margin-top:7px;overflow-wrap:anywhere}
 .fold summary p{max-width:43em}
 .more{margin:-5px 25px 20px calc(clamp(114px,12vw,210px) + 16px);font-size:clamp(16px,1.24vw,21px);line-height:1.58;max-width:42em;text-wrap:pretty}
 .program{display:block;font:italic 400 clamp(22px,1.9vw,33px)/1.2 sgSerif,Georgia;margin-bottom:12px}
 .actionlinks{display:flex;gap:0 20px;align-items:center;flex-wrap:wrap}
 .more .actionlinks{margin-top:8px}
-.group>summary{padding:23px 0}.group>summary small{font:400 14px sgSans,Arial;color:var(--mist);margin-left:auto}
-.group .fold:last-child{border:0}
-#teaching .booktitle h3 em{display:inline}
 .fold[open]>summary h4,.fold[open]>summary small{color:var(--accent)}
 .search{display:flex;align-items:center;gap:12px;border-bottom:1px solid var(--rule);padding:0 0 10px}
 .search input{font:400 clamp(16px,1.45vw,22px) sgSans,Arial;letter-spacing:-.02em;min-height:44px;min-width:0;flex:1;background:transparent;color:inherit;border:0;border-radius:0}
@@ -52,7 +49,7 @@ output{color:var(--mist);font-size:14px;white-space:nowrap;font-variant-numeric:
 .paper>a{position:absolute;right:0;top:12px;min-height:44px}
 .bottom,.pickline,.blocktop,.cta{display:flex;align-items:center;justify-content:space-between;gap:6px 20px;flex-wrap:wrap}
 .bottom{margin-top:14px;color:var(--accent)}
-.expand,.clear,.curate summary{font-size:clamp(14px,1.1vw,18px)}
+.expand,.clear{font-size:clamp(14px,1.1vw,18px)}
 .clear{color:var(--mist)}
 .rack,.widget,.booktitle{overflow-wrap:anywhere}
 .blocktop{margin-bottom:42px}
@@ -69,16 +66,9 @@ output{color:var(--mist);font-size:14px;white-space:nowrap;font-variant-numeric:
 .widget .actionlinks{gap:0 16px;border-top:1px solid var(--rule);margin:5px 0 -12px;padding-top:5px}
 .widget .external{font-size:clamp(13px,1vw,16px);gap:5px}
 .pickline{margin-top:18px;align-items:baseline}
-.curate summary{align-items:center;color:var(--mist)}
-.curate summary:after{content:"+"}.curate[open] summary:after{content:"−"}
-.curate p{margin-top:0}
-.pick i{display:grid;place-items:center;width:22px;height:22px;font:400 12px/1 sgSans;border:1px solid var(--rule);border-radius:50%;margin-right:7px}
-.pick[aria-pressed=true] i{background:var(--ink);color:var(--paper)}
-#reset{color:var(--accent)}
 #profile .copy{padding-top:32svh;width:min(90%,1170px)}
 #profile .voice{margin:22px 0;max-width:43em}
 .history{font-size:clamp(14px,1.14vw,20px);color:var(--mist);max-width:54em}
-.history p+p{margin-top:10px}
 .cta{justify-content:flex-start;margin-top:27px;gap:28px}
 .download{padding:14px 20px;gap:22px;background:var(--ink);color:var(--paper);border-radius:50px;font-weight:500}
 .download span+span{font-size:12px;letter-spacing:.01em}
@@ -104,7 +94,7 @@ footer{margin-top:5.1svh}
 .column{display:block}.booktitle{position:relative;top:auto;margin-bottom:24px}
 .booktitle h3{font-size:clamp(33px,8.5vw,47px)}
 .booktitle h3 em{display:inline}
-.pre,.booktitle>a{margin-top:7px}
+.pre{margin-top:7px}
 .fold summary{grid-template-columns:1fr 22px;gap:9px 16px;padding:18px 0}
 .fold summary small{grid-column:span 2}
 .more{margin:0 0 16px}

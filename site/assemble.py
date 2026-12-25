@@ -40,7 +40,7 @@ doc=doc.replace('class="row" href="https:', 'class="row" target="_blank" rel="no
 doc=doc.replace('</main>','</main><!-- GitHub mark from primer/octicons\n'+read('oct-license')+'-->')
 style=read('style').replace('</style>',read('extra.css')+read('polish.css')+'\n</style>')
 js=read('newfx').replace('soundless();measure()','localize();soundless();measure();mark()').replace('day=memory.get',read('interaction.js').replace('%%SNAPSHOT%%',json.dumps({'date':snapshotDate,'values':{r[0]:stats[r[0]] for r in repos}}))+'\nday=memory.get')
-Path('dist/index.html').write_text(read('head').replace('Machine listening & electroacoustic music','Machine Listening, DSP &amp; Electroacoustic Music')+style+doc+js)
+Path('dist/index.html').write_text(read('head')+style+doc+js)
 
 
-print('Creata anteprima in dist/index.html')
+print('Built dist/index.html')

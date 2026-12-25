@@ -34,22 +34,11 @@ jobs:
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     permissions:
-      actions: read
       pages: write
       id-token: write
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
-      - name: Let any branch-based Pages job finish before publishing the rendered site
-        if: github.event_name == 'push'
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          for i in {1..30}; do
-            running=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs?head_sha=$GITHUB_SHA" --jq '[.workflow_runs[] | select(.event=="dynamic" and .name=="pages build and deployment" and .status!="completed")] | length')
-            if [ "$running" = 0 ]; then break; fi
-            sleep 6
-          done
       - id: deployment
         uses: actions/deploy-pages@v4

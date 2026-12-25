@@ -69,7 +69,7 @@ if(!('IntersectionObserver' in window))repoData();
 if('IntersectionObserver' in window){
  const watch=new IntersectionObserver(([e])=>{if(e.isIntersecting){watch.disconnect();repoData()}},{rootMargin:'430px'});watch.observe(shelf);
  const intro=new IntersectionObserver(es=>{for(let e of es)if(e.isIntersecting){intro.unobserve(e.target);if(!paused&&!reduce.matches)e.target.animate([{transform:'translateY(17px)',opacity:.23},{transform:'translateY(0)',opacity:1}],{duration:510,easing:'cubic-bezier(.21,.76,.19,1)'})}},{threshold:0});
- for(const node of all('.folio h3,.widget,.group'))intro.observe(node)
+ for(const node of all('.folio h3,.widget'))intro.observe(node)
 }
 const jumps=nav.map(a=>$(a.hash));
 

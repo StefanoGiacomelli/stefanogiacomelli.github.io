@@ -1,7 +1,0 @@
-exclude:
-  - site
-  - README.md
-  - data/main.tex
-  - data/publications.bib
-  - data/cnr_ispc.png
-  - data/disim_univaq.png
