@@ -1,30 +1,30 @@
 {
   "XV Premio Nazionale delle Arti – First Prize (Category D)": {
-    "title": "First prize · Category D",
-    "title_it": "Primo premio · Categoria D",
-    "work": "W. Kotoński · Etiuda na jedno uderzenie w talerz",
-    "summary": "I built and performed a real-time digital re-synthesis of Kotoński’s original piece for a single cymbal stroke.",
-    "summary_it": "Ho realizzato ed eseguito una risintesi digitale in tempo reale del lavoro di Kotoński per un singolo colpo di piatto."
+    "title": "First prize · Category D (Realization and Interpretation of Works from the Historical Electroacoustic Repertoire)",
+    "title_it": "Primo premio · Categoria D (Realizzazione e interpretazione di opere del repertorio storico elettroacustico)",
+    "work": "W. Kotoński · Etiuda na jedno uderzenie w talerz (Study for One Cymbal Stroke) 1959",
+    "summary": "Designed and performed a real-time digital re-synthesis of Kotoński’s original tape music piece for a single cymbal stroke and analog processing.",
+    "summary_it": "Ho realizzato ed eseguito una risintesi digitale e in tempo reale del lavoro di Kotoński per nastro magnetico, singolo colpo di piatto ed elaborazione del suono analogica."
   },
   "XV Premio Nazionale delle Arti – Special Mention (Category A)": {
-    "title": "Special mention · Category A",
-    "title_it": "Menzione speciale · Categoria A",
-    "work": "… dans l’Espace (inside my bedroom)",
-    "summary": "An original octophonic acousmatic composition based on live acoustic feedback.",
-    "summary_it": "Composizione acusmatica originale a otto canali basata sul feedback acustico dal vivo."
+    "title": "Special mention · Category A (Original Acousmatic Works)",
+    "title_it": "Menzione speciale · Categoria A (Opere originali acusmatiche)",
+    "work": "S. Giacomelli · …dans l’Espace (inside my bedroom)",
+    "summary": "Original octophonic acousmatic editing based on a live acoustic feedback performance.",
+    "summary_it": "Montaggio acusmatico originale a otto canali basato su una performance dal vivo con sistema in feedback elettroacustico."
   },
   "XIV Premio Nazionale delle Arti – Finalist (Category B)": {
-    "title": "Finalist · Category B",
-    "title_it": "Finalista · Categoria B",
+    "title": "Finalist · Category B (Original Electroacoustic Works)",
+    "title_it": "Finalista · Categoria B (Opere originali elettroacustiche)",
     "work": "Elec3 Laptop Trio · Portrait.elec3",
-    "summary": "A quadraphonic performance with D. Scorranese and L. Canzonetti.",
-    "summary_it": "Performance quadrifonica con D. Scorranese e L. Canzonetti."
+    "summary": "A quadraphonic performance based on environmental sound recordings and real-time feedback processing (w. D. Scorranese and L. Canzonetti.)",
+    "summary_it": "Performance quadrifonica di riprese audio ambientali, elaborate in tempo reale in una configurazione in feedback (con D. Scorranese e L. Canzonetti.)"
   },
   "XIII Premio Nazionale delle Arti – First Prize (Category B; Sound Direction)": {
-    "title": "Sound direction · Category B",
-    "title_it": "Regia del suono · Categoria B",
+    "title": "Sound direction · Category B (Original Electroacoustic Works)",
+    "title_it": "Regia del suono · Categoria B (Opere originali elettroacustiche)",
     "work": "M. Di Berardino · Trasfigurazioni materiche II",
-    "summary": "I directed sound for the first-prize work by M. Di Berardino for frame drum, electric motor and live electronics.",
-    "summary_it": "Ho curato la regia del suono per la composizione di M. Di Berardino, vincitrice del primo premio, per tamburo a cornice, motore elettrico ed elettronica dal vivo."
+    "summary": "Sound direction for the first-prize work by M. Di Berardino for frame drum, electric motor and live electronics.",
+    "summary_it": "Regia del suono per il lavoro vincitore di M. Di Berardino, per tamburo basco, motore elettrico ed elettronica dal vivo."
   }
 }
